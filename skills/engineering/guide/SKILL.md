@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 You don't remember every skill, so ask the guide.
 
+Before stating what a skill does or recommending a step be skipped, read that skill's SKILL.md: the summaries here are for orientation only.
+
 A **flow** is a path through the skills. Most paths run along one **main flow**, and two **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.
 
 ## The main flow: idea → ship
@@ -96,6 +98,7 @@ Off the main flow entirely.
 - **`/teach`**: learn a concept over multiple sessions, using the current directory as a stateful workspace.
 - **`/writing-for-agents`** is the reference for writing documents agents consume: skills, AGENTS.md, pointed-at docs.
 - **`/worktree`**: open a git worktree, an isolated copy of the repo on its own branch, named from what you're about to do rather than a fixed template. Reach for it when you want a clean room for a task without touching the working checkout.
+- **`/mr-gate`** reviews a merge request from **another author** as an **architecture gate**: four axes (architecture and placement, design and reuse, correctness and tests, intent and scope), verified blocking findings, and one of three decisions. It is the counterpart to `/code-review`: that one is your own self-check, this one is the gate on work you did not write. Everything non-blocking becomes a follow-up issue.
 
 ## Precondition
 

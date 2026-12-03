@@ -1,0 +1,5 @@
+interface:
+  display_name: "MR Gate"
+  short_description: "Gate a merge request on architecture and quality"
+policy:
+  allow_implicit_invocation: false
