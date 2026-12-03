@@ -99,7 +99,7 @@ Rules:
 - The module key is the Maven `artifactId`. The `<!-- module: <artifactId> -->` anchor and the `### <artifactId>` heading carry the same value.
 - The six bold field labels are exact: `Responsibility`, `Not responsible for`, `Allowed dependencies`, `Forbidden dependencies`, `Seam contract`, `Cross-repo owner`.
 - Dependency fields name modules by their key. Allow `none`.
-- `Cross-repo owner` is `<owner>/<repo>` plus the tracker name, so a boundary issue can be filed in the owning repo.
+- `Cross-repo owner` is `<owner>/<repo>` plus the tracker name, so a boundary issue can be filed in the owning repo. When the module directory is inside this repo, default it to the current repo; otherwise use `unknown` until the user confirms the owner.
 - `Seam contract` names the entry packages consumers may use and what they must not rely on.
 - Global red lines are rules every module obeys. Write `none` when the user confirms there are none.
 

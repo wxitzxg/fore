@@ -4,7 +4,7 @@
 
 It asks **one question at a time**, and it does not ask everything at once. The **frontier** is every decision whose prerequisites are already settled: the questions you can honestly ask now without guessing at answers you have not heard yet, and the agent picks them off one at a time. A question that hinges on an answer still open waits until that answer lands. Your answer settles a decision, the frontier moves outward, and the agent asks the next question that unblocked.
 
-The session also has a fence. Before the first question it names the one module or slice it owns, and it works in the development design layer rather than the management layer. A fact about another module is looked up; a seam this module owns is asked here; anything that would change the other module turns into one immediate yes/no about filing an issue in the repository that owns it. Management decisions such as priority, schedule, staffing, and acceptance are settled inputs; an unresolved one becomes a pending precondition with an explicit assumption rather than a question.
+The session also has a fence. Before the first question it names the one module or slice it owns, and it works in the development design layer rather than the management layer. A fact about another module is looked up; a seam this module owns is asked here; anything that would change the other module turns into one immediate yes/no about filing an issue in the repository named by the baseline's `Cross-repo owner` entry for that module. Management decisions such as priority, schedule, staffing, and acceptance are settled inputs; an unresolved one becomes a pending precondition with an explicit assumption rather than a question.
 
 ## When to reach for it
 
@@ -46,7 +46,7 @@ Two axes fence the design tree.
 | --- | --- |
 | A fact about how the other module already works | Looked up by the agent, like any other fact; never asked |
 | The seam this module owns: which existing capability it consumes, what it assumes at the boundary | Asked in this session, judged against the baseline's allowed dependency, the other module's entry points, and the global red lines |
-| A change or extension to the other module: its internals, what it offers next | One immediate plain yes/no: file an issue in the repository that owns it? Filed if yes, parked as a follow-up if no |
+| A change or extension to the other module: its internals, what it offers next | One immediate plain yes/no: file an issue in the repository that owns it? Filed in the repo named by the baseline's `Cross-repo owner` entry, or in the current repo when that entry is absent or `unknown`, parked as a follow-up if no |
 
 The issue question is asked outside the `❓` format because it is not a design decision and does not wait behind the frontier. A filed issue can stay rough: it is a candidate for its own session with that module's owners, and [triage](../engineering/triage.md) can sharpen it later. Either answer leaves the boundary assumption in this design; neither answer is decided here.
 
@@ -72,7 +72,7 @@ This page covers the mechanism. The things people most often want are documented
 The one-question rhythm is the default because a batch of questions is more than most people want to answer in one go, and answers to earlier questions often change what the later ones should have asked. Nothing is lost by asking one at a time: the agent still tracks the frontier, so it never asks a question that depends on an answer it has not heard.
 
 **It interrupted the interview to ask whether to file an issue. Why not just grill the question here?**
-The question was over the module boundary: it would change or extend a module this session does not own. One user reported a session drifting into how callers authenticate when authentication belonged to another module, which is the case the fence exists for. The skill asks one plain yes/no about it because that decision belongs to the repository that owns the module. A yes files the issue; a no parks it as a follow-up, and the design continues on the assumption it recorded at the boundary. Either way the question is a candidate for its own session with that module's owners.
+The question was over the module boundary: it would change or extend a module this session does not own. One user reported a session drifting into how callers authenticate when authentication belonged to another module, which is the case the fence exists for. The skill asks one plain yes/no about it because that decision belongs to the repository that owns the module, named by the module's baseline `Cross-repo owner` entry. A yes files the issue there; when the entry is absent or `unknown`, it falls back to the current repo's tracker. A no parks it as a follow-up, and the design continues on the assumption it recorded at the boundary. Either way the question is a candidate for its own session with that module's owners.
 
 **It started asking about priorities, deadlines, or who owns the work.**
 That is a vertical breach. Those are management decisions, settled inputs to a design session, and the skill is meant to treat them that way. An unresolved one becomes a pending precondition with an explicit assumption, not a question and not an issue. Steering it in plain language works: "that is a management decision, assume it and move on."

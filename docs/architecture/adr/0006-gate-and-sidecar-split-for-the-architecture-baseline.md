@@ -10,7 +10,7 @@ The baseline feeds `grilling`, `implement`, `implement-spec`, and `mr-gate`. If 
   - `fence-walker` (model-invoked sidecar) is loaded by `grill-with-docs`, `implement`, and `implement-spec`. It writes one curated field at the moment a design decision settles, with no extra confirmation ritual, and writes nothing when no decision lands.
   - `setup` performs the one-time layout migration and the pointer rewrite.
   - `mr-gate` reads curated first, then derived, and blocks a merge request that redefines a module's responsibility, entry point, allowed dependency, seam contract, or red line while the baseline carries no matching change. A baseline that is stale about pre-existing code is reported as a gap, not a blocking finding. A module with no curated entry is reviewed as `inferred`.
-- The four skills that depend on the baseline (`grill-with-docs`, `mr-gate`, `implement`, `implement-spec`) refuse to run when `docs/architecture/` is missing. Bare `grilling` is exempt for a planning session until the session declares a module boundary.
+- The four skills that depend on the baseline (`grill-with-docs`, `mr-gate`, `implement`, `implement-spec`) refuse to run when `docs/architecture/baseline.md` is missing. Bare `grilling` is exempt for a planning session until the session declares a module boundary.
 
 ## Alternatives considered
 

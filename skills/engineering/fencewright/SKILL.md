@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 A baseline has two zones. The **derived** zone is what the repo *is*: its modules, module-to-module dependency edges, and external entry points, scanned at module and package level. The **curated** zone is what the modules are *meant* to be: responsibility, non-responsibility, allowed and forbidden dependencies, seam contract, cross-repo ownership, and global red lines. The scan owns the derived zone. People confirm the curated zone, one section at a time.
 
-Read [BASELINE-FORMAT.md](BASELINE-FORMAT.md) before writing. It fixes the zone markers, table columns, curated field labels, and drift definition; this skill owns that schema.
+Read `docs/agents/baseline-format.md` before writing. It fixes the zone markers, table columns, curated field labels, and drift definition; this skill owns that schema.
 
 The scan reads build files, module directories, package declarations, cross-module imports, and module READMEs. It does not read method bodies, measure code style, or detect duplicate code. It records the architecture that exists, never a target architecture.
 
@@ -23,8 +23,8 @@ legacy=""
 for p in GLOSSARY.md CONTEXT.md GLOSSARY-MAP.md CONTEXT-MAP.md docs/adr .agents/adr docs/decisions; do
   [ -e "$p" ] && legacy="$legacy $p"
 done
-for d in src/*/docs/adr; do
-  [ -d "$d" ] && legacy="$legacy $d"
+for f in src/*/GLOSSARY.md src/*/CONTEXT.md src/*/docs/adr; do
+  [ -e "$f" ] && legacy="$legacy $f"
 done
 [ -d docs/architecture ] && new=yes || new=no
 ```
@@ -76,9 +76,9 @@ Map each importing file to its module and each imported name to the module whose
 
 ## 3. Refresh the derived zone
 
-Read the existing `baseline.md` first. Its curated zone is human-owned; nothing in this step may change it. When `baseline.md` does not exist, create it from the skeleton in [BASELINE-FORMAT.md](BASELINE-FORMAT.md): maintenance header, pointers, an empty curated zone, and an empty derived zone. Then replace the derived zone as below.
+Read the existing `baseline.md` first. Its curated zone is human-owned; nothing in this step may change it. When `baseline.md` does not exist, create it from the skeleton in `docs/agents/baseline-format.md`: maintenance header, pointers, an empty curated zone, and an empty derived zone. Then replace the derived zone as below.
 
-Build the new derived block per [BASELINE-FORMAT.md](BASELINE-FORMAT.md): a provenance line and the three tables. Compare it with the old derived zone before writing, and report structural drift:
+Build the new derived block per `docs/agents/baseline-format.md`: a provenance line and the three tables. Compare it with the old derived zone before writing, and report structural drift:
 
 - modules added or removed
 - dependency edges added or removed
@@ -105,7 +105,7 @@ If either marker is missing, duplicated, or nested, stop and ask the user to rep
 
 ## 4. Draft and confirm the curated zone
 
-On a first baseline, every code module needs a curated section; on a rescan, only report what is missing. The scan drafts, the user confirms.
+On a first baseline, every code module needs a curated section; on a rescan, only report what is missing unless the user asks to fill it now. The scan drafts, the user confirms.
 
 Draft each field from the narrow evidence the scan already holds:
 
@@ -116,19 +116,19 @@ Draft each field from the narrow evidence the scan already holds:
 | Allowed dependencies | the module's current outgoing edges, proposed for confirmation |
 | Forbidden dependencies | `unknown` |
 | Seam contract | the module's entry packages, described as what consumers may use |
-| Cross-repo owner | the current repo from `git remote get-url origin`, and its tracker from `docs/agents/issue-tracker.md` when that file names one, else `unknown` |
+| Cross-repo owner | the current repo from `git remote get-url origin`, with its tracker from `docs/agents/issue-tracker.md` when that file names one, when the module directory is inside this repo; otherwise `unknown`; the user confirms or corrects it |
 
 Take one module at a time: show its six drafts, wait for the user's wording, and write the confirmed section before moving on. Keep the field labels and order from the schema, and write `unknown` for a field the user leaves unsettled. Never silently fill a curated field from code.
 
 After the modules, confirm the global red lines: ask which boundaries no module may cross, and draft from the forbidden dependencies when any exist.
 
-On a rescan, leave every existing curated section untouched. List each derived module that has no `<!-- module: -->` anchor as:
+On a rescan, leave every existing curated section untouched. List each derived module that has no `<!-- module: -->` anchor. If the user asks to fill the missing entries now, draft and confirm them in this same run; otherwise finish with:
 
-> Curated entry missing: `<module>`. The derived facts are recorded; run `/fencewright` to draft and confirm its six fields.
+> Curated entry missing: `<module>`. The derived facts are recorded; run `/fencewright` again and confirm the missing entries.
 
 That list is a prompt, never a reason to block or delay the refresh.
 
-**Done when** a first run has a confirmed section for every code module and the red lines, or a rescan has an untouched curated zone and a missing-entry list.
+**Done when** a first run has a confirmed section for every code module and the red lines, or a rescan has an untouched curated zone and either a missing-entry list or the entries the user asked for in that run.
 
 ## 5. Report
 
@@ -137,7 +137,7 @@ Report:
 - mode: `Initial scan` or rescan
 - counts: modules, dependency edges, entry points
 - drift, line by line, or `No drift`
-- curated: confirmed sections on a first run, or the missing-entry prompt on a rescan
+- curated: confirmed sections on a first run, or the missing-entry prompt on a rescan, or the entries confirmed in that run when the user asked to fill them
 - the legacy-leftovers reminder, when both layouts existed
 
-**Done when** `docs/architecture/baseline.md` exists, its derived zone is current, the curated zone is either confirmed (first run) or preserved (rescan), and the report covers drift and missing curated entries.
+**Done when** `docs/architecture/baseline.md` exists, its derived zone is current, the curated zone is either confirmed (first run), preserved (rescan), or filled in on request, and the report covers drift and missing curated entries.

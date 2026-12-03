@@ -10,7 +10,7 @@ Scaffold the per-repo configuration that the engineering skills assume:
 
 - **Issue tracker**: where issues live (GitHub by default; local markdown is also supported out of the box)
 - **Triage labels**: the strings used for the five canonical triage roles
-- **Architecture docs**: the layout for the baseline, glossary, and ADRs, and the consumer contract for reading them
+- **Architecture docs**: the layout for the baseline, glossary, and ADRs, the baseline schema, and the consumer contract for reading them
 
 This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write.
 
@@ -23,7 +23,7 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - `git remote -v` and `.git/config`: is this a GitHub repo? Which one?
 - `AGENTS.md` and `CLAUDE.md` at the repo root: does either exist? Is there already an `## Agent skills` section in either?
 - `docs/architecture/`: does the new layout already exist?
-- Legacy architecture docs: `GLOSSARY.md`, `CONTEXT.md`, `GLOSSARY-MAP.md`, `CONTEXT-MAP.md`, `docs/adr/`, `.agents/adr/`, and any `src/*/docs/adr/`. These are migrated unconditionally in step 4; the user is not offered a keep-legacy option.
+- Legacy architecture docs: `GLOSSARY.md`, `CONTEXT.md`, `GLOSSARY-MAP.md`, `CONTEXT-MAP.md`, `docs/adr/`, `.agents/adr/`, `docs/decisions/`, and any per-context `src/*/GLOSSARY.md`, `src/*/CONTEXT.md`, or `src/*/docs/adr/`. These are migrated unconditionally in step 4; the user is not offered a keep-legacy option.
 - `docs/agents/`: does this skill's prior output already exist?
 - `.scratch/`: a sign that a local-markdown issue tracker convention is already in use
 - Is the `triage` skill installed? (a `triage` skill folder alongside this one, or `triage` in your available skills.) This decides whether Section B runs at all.
@@ -67,7 +67,7 @@ Offer **multi-context** (a `docs/architecture/glossary-map.md` pointing to one `
 Show the user a draft of:
 
 - The `## Agent skills` block to add to whichever of `CLAUDE.md` / `AGENTS.md` is being edited (see step 4 for selection rules)
-- The contents of `docs/agents/issue-tracker.md`, `docs/agents/architecture.md`, `docs/agents/domain.md`, and `docs/agents/triage-labels.md` (the last only when `triage` is installed)
+- The contents of `docs/agents/issue-tracker.md`, `docs/agents/architecture.md`, `docs/agents/baseline-format.md`, `docs/agents/domain.md`, and `docs/agents/triage-labels.md` (the last only when `triage` is installed)
 
 Let them edit before writing.
 
@@ -76,8 +76,9 @@ Let them edit before writing.
 **Migrate legacy architecture docs first.** No legacy copy survives this step, and the user is not offered a choice:
 
 - Move a root `GLOSSARY.md` or `CONTEXT.md` to `docs/architecture/glossary.md` with `git mv`. When both exist, or when the destination already exists, merge their content into that one file, then remove the extra files.
-- Move a root `GLOSSARY-MAP.md` or `CONTEXT-MAP.md` to `docs/architecture/glossary-map.md`, and move the per-context `GLOSSARY.md` and `docs/adr/` it points at under `docs/architecture/<context>/`.
+- Move a root `GLOSSARY-MAP.md` or `CONTEXT-MAP.md` to `docs/architecture/glossary-map.md`, and move the per-context `GLOSSARY.md` or `CONTEXT.md` and the `docs/adr/` it points at under `docs/architecture/<context>/`.
 - Move `docs/adr/` and `.agents/adr/` into `docs/architecture/adr/` with `git mv`, merging into the destination when it already exists or when both sources exist.
+- Move `docs/decisions/` into `docs/architecture/adr/` with `git mv`, merging and renumbering as needed; leave no legacy copy.
 - Move any `src/<context>/docs/adr/` to `docs/architecture/<context>/adr/`.
 - Rewrite every pointer in `docs/agents/domain.md` and the repo's agent instruction file to the new paths. No consumer falls back to a legacy path.
 
@@ -120,6 +121,7 @@ Then write the docs files using the seed templates in this skill folder as a sta
 - [issue-tracker-local.md](./issue-tracker-local.md): local-markdown issue tracker
 - [triage-labels.md](./triage-labels.md): label mapping (only if `triage` is installed)
 - [architecture.md](./architecture.md): architecture doc layout, read order, hard gate, and maintenance rules
+- [baseline-format.md](./baseline-format.md): the architecture baseline schema that every consumer parses against
 - [domain.md](./domain.md): domain vocabulary and ADR consumer rules
 
 For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch using the user's description.

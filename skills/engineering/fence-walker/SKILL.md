@@ -43,21 +43,9 @@ Write nothing when the session settles none of the fields above. An implementati
 
 ## 3. Write the curated zone
 
-The curated zone holds one section per module, then one global red lines section. A module section uses this exact shape:
+The curated zone holds one section per module, then one global red lines section. A module section uses the exact module anchor, `###` heading, and six bold field labels defined in `docs/agents/baseline-format.md`; do not restate or reword them here.
 
-```markdown
-<!-- module: order-core -->
-### order-core
-
-- **Responsibility**: Prices an order and owns the order state machine.
-- **Not responsible for**: Customer identity, payment capture, delivery scheduling.
-- **Allowed dependencies**: none.
-- **Forbidden dependencies**: order-app, order-api.
-- **Seam contract**: Consumers use `com.example.order.core` and the published events; internals under `.internal` are private.
-- **Cross-repo owner**: wxitzxg/fore (tracker: GitHub)
-```
-
-The module anchor carries the Maven `artifactId`, and so does the `###` heading; they always match. The six bold labels are exact and stay in this order. Keep a field the decision did not touch exactly as it was, and write `unknown` for a field the user has not settled instead of dropping it. Dependencies name modules by their anchor key, or `none`.
+The module anchor carries the Maven `artifactId`, and so does the `###` heading; they always match. The six bold labels are exact and stay in the schema's order. Keep a field the decision did not touch exactly as it was, and write `unknown` for a field the user has not settled instead of dropping it. Dependencies name modules by their anchor key, or `none`.
 
 Update an existing section by finding its anchor and changing only the fields the decision touched. When a module is already in the derived zone but has no curated section, create one inside the curated zone, before the global red lines section, and fill the settled field or fields while the rest read `unknown`. When the decision creates a module that the derived zone does not list yet, do not hand-write a derived row: record nothing for it here, and tell the user to run `/fencewright` so the scan and the curated draft catch up.
 

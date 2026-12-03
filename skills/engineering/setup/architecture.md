@@ -13,7 +13,7 @@ docs/architecture/
     └── 0002-...
 ```
 
-`baseline.md` is the architecture baseline. `fencewright` owns its schema; do not create it by hand.
+`baseline.md` is the architecture baseline. `fencewright` owns it and its schema; the schema every consumer parses against is [baseline-format.md](./baseline-format.md). Do not create `baseline.md` by hand.
 
 In a multi-context repo, `docs/architecture/glossary-map.md` points at one glossary per context. Each context keeps its glossary and its ADRs under `docs/architecture/<context>/`, while system-wide decisions stay in `docs/architecture/adr/`.
 
@@ -28,7 +28,7 @@ Read curated before derived because curated states what the module is meant to b
 
 ## Hard gate
 
-The skills that depend on the baseline refuse to run when `docs/architecture/` is missing: `grill-with-docs`, `mr-gate`, `implement`, and `implement-spec`. On refusal, point the user at `/setup` when legacy documents exist, or at `/fencewright` on a fresh repo.
+The skills that depend on the baseline refuse to run when `docs/architecture/baseline.md` is missing: `grill-with-docs`, `mr-gate`, `implement`, and `implement-spec`. On refusal, point the user at `/setup` when legacy documents exist, or at `/fencewright` on a fresh repo.
 
 Bare `grilling` is exempt for a planning or decision session with no module boundary. It requires the baseline as soon as the session declares one.
 
@@ -36,7 +36,7 @@ No consumer falls back to `GLOSSARY.md`, `CONTEXT.md`, `GLOSSARY-MAP.md`, `CONTE
 
 ## Maintenance
 
-Only people write curated entries. An agent may propose a curated draft or record a decision the user has already made, but no scan, diff, or inference writes the curated zone on its own.
+Only a settled human decision writes a curated entry. An agent may propose a draft or record a decision the user has already made, but no scan, diff, or inference writes the curated zone on its own.
 
 `fencewright` owns the derived zone: it refreshes that zone mechanically and reports drift. No consumer edits the derived zone by hand.
 

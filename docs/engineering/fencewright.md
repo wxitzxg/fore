@@ -20,9 +20,9 @@ Reach for it on a repo that has no `docs/architecture/baseline.md`, and again wh
 
 ## Prerequisites
 
-Run it from the repository root. It writes `docs/architecture/baseline.md`, and creates `docs/architecture/` on a fresh repo; it does not create `glossary.md` or `adr/`, which [domain-modeling](./domain-modeling.md) creates lazily.
+Run it from the repository root. It writes `docs/architecture/baseline.md`, and creates `docs/architecture/` on a fresh repo; it does not create `glossary.md` or `adr/`, which [domain-modeling](./domain-modeling.md) creates lazily. The schema every consumer parses against lives at `docs/agents/baseline-format.md`, which [setup](./setup.md) writes from its seed.
 
-An unmigrated legacy layout blocks it. When root `GLOSSARY.md`, `CONTEXT.md`, `GLOSSARY-MAP.md`, `CONTEXT-MAP.md`, `docs/adr/`, `.agents/adr/`, `docs/decisions/`, or a per-context `src/*/docs/adr/` exists and `docs/architecture/` does not, it writes nothing and points at `/setup`.
+An unmigrated legacy layout blocks it. When root `GLOSSARY.md`, `CONTEXT.md`, `GLOSSARY-MAP.md`, `CONTEXT-MAP.md`, `docs/adr/`, `.agents/adr/`, `docs/decisions/`, or a per-context `src/*/GLOSSARY.md`, `src/*/CONTEXT.md`, or `src/*/docs/adr/` exists and `docs/architecture/` does not, it writes nothing and points at `/setup`.
 
 This version scans Maven. A repo with no `pom.xml` still gets the layout and the three table headers, with no rows and a report saying no modules were found.
 
@@ -37,7 +37,7 @@ The two zones are the skill's leading idea, and the split is what keeps the file
 
 Drift compares the old derived zone with the new scan by structure only: module keys added or removed, `From`/`To` pairs added or removed, entry packages added or removed per module, and curated sections whose module no longer exists. An import count changing is not drift. A module with no curated section is a prompt to draft and confirm, never a reason to block the refresh.
 
-On a first run the scan drafts each field from narrow evidence, shows one module's six drafts, and waits for the user's wording before writing the section. On a rescan, every existing curated section stays exactly as it was.
+On a first run the scan drafts each field from narrow evidence, shows one module's six drafts, and waits for the user's wording before writing the section. On a rescan, every existing curated section stays exactly as it was, though you can ask it to fill the missing entries in the same run.
 
 ## Common questions
 
@@ -51,7 +51,7 @@ No. A rescan replaces only the derived zone. The curated zone is human-owned, an
 
 **Does a rescan give every module a fresh curated entry?**
 
-No. A first run confirms every code module. A later run leaves existing sections untouched and only prompts for a derived module that has no section. That prompt does not delay the refresh.
+No. A first run confirms every code module. A later run leaves existing sections untouched and only prompts for a derived module that has no section, so that prompt does not delay the refresh. If you ask to fill those entries now, it drafts and confirms them in the same run.
 
 **Why Maven only?**
 
@@ -67,7 +67,7 @@ No. The scan stops at module and package level: build coordinates, package roots
 - The derived zone carries the three tables, and every entry point row says `inferred`.
 - A rescan changes the derived zone and lists structural drift line by line, while the curated zone reads exactly as it did before.
 - Every code module on a first run has a curated section with all six fields, plus a global red lines section or `none`.
-- A new module with no curated section produces a prompt, and the scan still completes.
+- A new module with no curated section produces a prompt, the scan still completes, and it fills the entry in the same run only when you ask.
 - An unmigrated legacy layout stops the run before any write, and the message names `/setup`.
 - A repo with no `pom.xml` gets the layout and a report that says zero modules, not an error.
 

@@ -6,7 +6,7 @@ Architecture documents used to live in several places: a root `GLOSSARY.md` or `
 
 - `docs/architecture/` is the only place architecture documents are written. Single-context layout: `baseline.md`, `glossary.md`, and `adr/`. Multi-context layout: `glossary-map.md` plus `docs/architecture/<context>/` for each context's glossary and ADRs, while system-wide decisions stay in `docs/architecture/adr/`.
 - Migration is mandatory and unconditional. `/setup` moves every legacy file with `git mv`, merges duplicates into the destination, and rewrites every pointer in `docs/agents/domain.md` and the repo's agent instruction file. It leaves no legacy copy and offers no keep-legacy option. `SCOPE.md` and non-architecture documents are not moved.
-- No consumer reads a legacy path. This covers `GLOSSARY.md`, `CONTEXT.md`, `GLOSSARY-MAP.md`, `CONTEXT-MAP.md`, `docs/adr/`, `.agents/adr/`, `docs/decisions/`, and `src/*/docs/adr/`.
+- No consumer reads a legacy path. This covers `GLOSSARY.md`, `CONTEXT.md`, `GLOSSARY-MAP.md`, `CONTEXT-MAP.md`, `docs/adr/`, `.agents/adr/`, `docs/decisions/`, `src/*/docs/adr/`, and the per-context `src/*/GLOSSARY.md` and `src/*/CONTEXT.md`.
 - When legacy documents exist and `docs/architecture/` does not, `fencewright` refuses and points at `/setup`. It does not migrate a layout itself. A fresh repo gets the layout from `fencewright`.
 
 ## Alternatives considered
