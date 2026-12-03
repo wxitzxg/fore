@@ -1,6 +1,6 @@
 ## What it does
 
-`implement-spec` takes a spec and its tickets and lands the whole thing in one run. The orchestrating agent hands each ticket to an implementer subagent working in its own git worktree, merges each finished branch into a single **integration branch**, and runs [code-review](./code-review.md) over the result. The run stops at the branch; [submit](./submit.md) ships it.
+`implement-spec` takes a spec and its tickets and lands the whole thing in one run. The orchestrating agent hands each ticket to an implementer subagent working in its own git worktree, merges each finished branch into a single **integration branch**, and runs [code-review](./code-review.md) over the result. The run stops at the branch; [submit](./submit.md) ships it. It reads the architecture baseline once for the modules the tickets touch, loads [fence-walker](../../skills/engineering/fence-walker/SKILL.md) to record positioning decisions, and carries the baseline slice in every implementer brief.
 
 It reads the tickets as a **task graph**, not a list. Blocking edges decide what can start, so at any moment there is a **frontier** of tickets whose blockers have all landed, and every ticket on the frontier runs at once. That is the difference from working the tickets one by one: the graph's shape, not its order on the tracker, sets the pace.
 
@@ -18,6 +18,7 @@ You invoke this by typing `/implement-spec`, and the agent won't reach for it on
 ## Prerequisites
 
 - **An issue tracker.** The skill reads the tickets from the tracker [setup](./setup.md) configured. If none has been configured, it stops and tells you to run that first rather than guessing.
+- **An architecture baseline.** `docs/architecture/baseline.md` is a hard gate. Without it the run refuses before creating the integration branch, pointing at [setup](./setup.md) when legacy architecture documents still exist and at `/fencewright` on a fresh repo.
 - **Tickets with blocking edges**, as [to-tickets](./to-tickets.md) writes them. Without edges the graph is flat and every ticket starts at once.
 - **A harness that runs subagents in the background and gives each one a git worktree.** The concurrency is the point; a harness that runs subagents one at a time gets a slower `implement`.
 
@@ -34,6 +35,10 @@ The run stops on the integration branch with every ticket's work merged, and it 
 Implementers talk to the orchestrator through context pointers (the spec, the ticket, shared exploration notes, earlier commits) rather than pasted summaries, which keeps each subagent's prompt small and the orchestrator's window free for the graph.
 
 ## Common questions
+
+**What if the repo has no architecture baseline?**
+
+The run refuses before it creates the integration branch or dispatches an implementer. The baseline is where each ticket's module responsibility, allowed dependencies, seam contract, and the global red lines come from, so without it there is no boundary to build against. Run `/setup` when legacy architecture documents (`GLOSSARY.md`, `CONTEXT.md`, `docs/adr/`, `.agents/adr/`, `docs/decisions/`) are in the old layout, or `/fencewright` on a fresh repo. With a baseline present, the orchestrator reads the baseline slice for every touched module once and puts it in each implementer brief; a module with no curated entry is labelled `inferred`.
 
 **How is this different from running `/implement` on each ticket myself?**
 
@@ -70,6 +75,7 @@ A worktree holds only what git tracks. Tests that read gitignored fixtures, loca
 ## It's working if
 
 - Several implementers are running at once whenever the graph allows, not one after another.
+- The run refused up front when `docs/architecture/baseline.md` was missing, and each implementer brief carries the baseline slice for its ticket's modules when it was present.
 - A ticket starts as soon as its last blocker lands on the integration branch, not when the whole run ends.
 - Every ticket's trace shows `tdd` running, with a failing test before the code.
 - Merges into the integration branch are fast-forwards, not conflict resolutions.
@@ -83,4 +89,4 @@ A worktree holds only what git tracks. Tests that read gitignored fixtures, loca
 grill-with-docs → to-spec → to-tickets → implement-spec → submit → retro
 ```
 
-Its neighbours are [to-tickets](./to-tickets.md), which declares the blocking edges it reads as a task graph, [code-review](./code-review.md), which it runs over the integration branch before stopping, and [submit](./submit.md), which you run afterward to push the branch and open the request. [guide](./guide.md) is the router over the whole set when you are not sure which flow you are in.
+Its neighbours are [to-tickets](./to-tickets.md), which declares the blocking edges it reads as a task graph, [code-review](./code-review.md), which it runs over the integration branch before stopping, and [submit](./submit.md), which you run afterward to push the branch and open the request. The boundary every implementer builds inside comes from the baseline that [fencewright](../../skills/engineering/fencewright/SKILL.md) writes and the [fence-walker](../../skills/engineering/fence-walker/SKILL.md) sidecar keeps current. [guide](./guide.md) is the router over the whole set when you are not sure which flow you are in.
