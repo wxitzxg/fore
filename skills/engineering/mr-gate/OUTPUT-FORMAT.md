@@ -41,6 +41,10 @@ One note per merge request. The decision opens the note, and the findings are gr
 
 - <issue title>: <link, or "proposed in this run">
 
+### Baseline gaps
+
+- `<baseline path:line>`: <the stale pre-existing fact, and what the code actually does>. Not blocking; refresh with `/fencewright`.
+
 ### Fix plan
 
 1. <the first change, which unblocks the rest>
@@ -50,6 +54,8 @@ One note per merge request. The decision opens the note, and the findings are gr
 
 Omit an axis subsection that has no findings. For `Approve`, keep the same body without the blocking findings and with the remaining items under their axes.
 
+A stale baseline about pre-existing code is a gap, not a finding. Put it under `Baseline gaps`, say it is not blocking, and keep it out of `Findings by axis` and the fix plan. Omit the subsection when the baseline is current.
+
 For `Blocked by preflight`, the body is short:
 
 ```markdown
@@ -58,6 +64,16 @@ For `Blocked by preflight`, the body is short:
 <What makes the review invalid, and why the real increment cannot be trusted.>
 
 - Remedy: <the exact command or action>
+- Then: rerun `/mr-gate`.
+```
+
+For a refused review, no axis ran and there is no decision. The body is one short note:
+
+```markdown
+## MR gate: Refused
+
+`docs/architecture/baseline.md` is missing, so the architecture gate cannot run. <Legacy documents exist: run `/setup` to migrate them, then `/fencewright` to refresh. | No architecture layout exists: run `/fencewright` to create it.>
+
 - Then: rerun `/mr-gate`.
 ```
 

@@ -2,6 +2,8 @@
 
 `mr-gate` reviews a merge request you did not write and returns a merge decision. It reads the real diff in a throwaway worktree, judges it against the repo's architecture **baseline** and conventions along four axes, verifies every **blocking** finding with a fresh reviewer, and then says `Request changes`, `Approve`, or `Blocked by preflight`.
 
+The baseline is read in the order the contract fixes: the curated zone first, because it states what each module is meant to be, then the derived zone, because it states the machine-scanned current shape. A module with no curated entry is reviewed from its code and public interface, and its conclusions are labelled `inferred`. A baseline that is stale about pre-existing code is reported as a gap, not a blocker. A change that redefines a module's positioning, entry point, dependency, seam contract, or red line without a matching baseline diff is blocking.
+
 This is a **gate**, not a self-check. The author needs an answer, so the skill must rank findings into blocking and non-blocking, and it must publish the blocking ones with evidence the author can act on. Non-blocking findings do not disappear: they become follow-up issues grouped by module.
 
 ## When to reach for it
@@ -21,7 +23,7 @@ Reach for it when you own the architecture of a repo and someone else's merge re
 
 A local clone with a working `origin`, and the host CLI (`glab` for GitLab, `gh` for GitHub). The skill fetches the source branch, detaches a worktree at the head SHA, and keeps your main checkout untouched.
 
-The review gets sharper with two repo artifacts: `docs/architecture/baseline.md` (module responsibilities, allowed dependencies, entry points, red lines) and the project conventions (`CONVENTIONS.md`, `CODING_STANDARDS.md`, or `CONTRIBUTING.md`). Without them the skill still runs, but conclusions about module positioning are labelled `inferred` instead of citing a baseline entry.
+The skill requires `docs/architecture/baseline.md`, and it refuses to run without it: it points at `/setup` when legacy documents exist, and at `/fencewright` on a fresh repo. The project conventions (`CONVENTIONS.md`, `CODING_STANDARDS.md`, or `CONTRIBUTING.md`) sharpen the review when they exist, but the baseline is the hard gate.
 
 ## The four axes
 
@@ -48,7 +50,7 @@ The skill draws a hard line between a finding and a verified finding. Every cand
 
 **What if the repo has no architecture baseline?**
 
-The review still runs. The skill reads the new layout only, so a missing baseline means it reads the touched modules and labels every positioning conclusion `inferred`. An inferred finding can still block when it rests on a concrete failure path, but "violates baseline" is only claimed when a baseline entry is there to cite. The report names the gap so the baseline can be produced.
+The skill refuses to review. The baseline is the gate, so without `docs/architecture/baseline.md` there is no reference for module positioning and no trustworthy decision. The refusal names the next command: `/setup` when legacy documents (`GLOSSARY.md`, `CONTEXT.md`, `docs/adr/`, `.agents/adr/`, `docs/decisions/`) exist, or `/fencewright` on a fresh repo. The skill reads the new layout only and never falls back to a legacy path. Once the baseline exists, a module with no curated entry is still reviewed from its code and public interface, and its conclusions are labelled `inferred`; a stale baseline entry about pre-existing code is a reported gap, not a blocker.
 
 **Can it review a GitHub pull request?**
 
@@ -61,8 +63,12 @@ No. It drafts the summary note and the follow-up issues first, and publishes onl
 ## It's working if
 
 - A stale diff stops at preflight, before any axis agent runs, and the report names the merge command that fixes it.
+- A missing `docs/architecture/baseline.md` refuses the review before any axis runs, and names `/setup` or `/fencewright` according to whether legacy documents exist.
 - The report opens with `Request changes`, `Approve`, or `Blocked by preflight`, not with a list of findings.
-- Every blocking finding cites a baseline line, an ADR line, or a concrete failure path, and carries a verifier verdict.
+- Every blocking finding cites a curated baseline entry, an ADR line, or a concrete failure path, and carries a verifier verdict.
+- A module with no curated entry is reviewed from its code and interface and labelled `inferred`, never given a fabricated entry.
+- A baseline that is stale about pre-existing code appears under `Baseline gaps`, clearly marked non-blocking, and does not change the decision.
+- A change that redefines positioning, an entry point, a dependency, a seam contract, or a red line without a matching baseline diff is blocking.
 - `should-fix` and `nit` items arrive as a small number of follow-up issues grouped by module, not as a long comment.
 - Nothing appears on the merge request before you confirm the draft.
 - The temporary worktree is gone after the run, and your main checkout never moved.
