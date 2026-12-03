@@ -1,0 +1,3 @@
+interface:
+  display_name: "Fence Walker"
+  short_description: "Record settled design decisions in the architecture baseline"
