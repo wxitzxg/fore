@@ -41,7 +41,7 @@ A missing description, a failing pipeline, and a formatting failure are findings
 
 ## 4. Load context
 
-Read every source that exists: `docs/architecture/baseline.md` (curated zone, then derived), `docs/architecture/glossary.md`, `docs/architecture/adr/`, `CONVENTIONS.md` / `CODING_STANDARDS.md` / `CONTRIBUTING.md`, then legacy `GLOSSARY.md` / `CONTEXT.md` / `docs/adr/` / `docs/decisions/`.
+Read every source that exists, in this order: `docs/architecture/baseline.md` (curated zone first, then derived), `docs/architecture/glossary.md`, `docs/architecture/adr/`, and `CONVENTIONS.md` / `CODING_STANDARDS.md` / `CONTRIBUTING.md`. Do not fall back to a legacy path.
 
 Build the **baseline slice** for the touched modules: responsibility, non-responsibility, allowed dependencies, entry points, red lines, relevant ADRs. A module without an entry is reviewed from its code and public interface, and its conclusions are labelled **inferred**.
 

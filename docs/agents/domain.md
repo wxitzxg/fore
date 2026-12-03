@@ -1,34 +1,18 @@
 # Domain Docs
 
-How the engineering skills should consume this repo's domain documentation when exploring the codebase.
+How the engineering skills consume this repo's domain documentation when exploring the codebase.
 
-## Before exploring, read these
+## Where to look
 
-- **`CONTEXT.md`** at the repo root
-- **`.agents/adr/`**: this repo's ADR directory. Read ADRs that touch the area you're about to work in.
+Read [architecture.md](./architecture.md) first. It states the layout, the read order, the gate, and the maintenance rules for every architecture document.
 
-This repo is single-context: there is no `CONTEXT-MAP.md` and no per-context ADR tree. If a `docs/adr/` directory appears later, treat it the same way.
+This repo is single-context and uses that layout. For domain work, use the glossary for vocabulary and read the ADRs that touch the area you are about to change.
 
-If any of these files don't exist, **proceed silently**. Don't flag their absence; don't suggest creating them upfront. The `/domain-modeling` skill (reached via `/grill-with-docs` and `/improve-codebase-architecture`) creates them lazily when terms or decisions actually get resolved.
-
-## File structure
-
-This repo's actual layout:
-
-```
-/
-├── CONTEXT.md
-├── .agents/
-│   └── adr/
-│       ├── 0001-explicit-setup-pointer-only-for-hard-dependencies.md
-│       ├── 0002-ship-as-a-claude-code-plugin.md
-│       └── 0003-fork-as-fore.md
-└── skills/
-```
+If a referenced file does not exist, **proceed silently**. Don't flag its absence; don't suggest creating them upfront. The `/domain-modeling` skill (reached via `/grill-with-docs` and `/improve-codebase-architecture`) creates the glossary and ADRs lazily when terms or decisions actually get resolved.
 
 ## Use the glossary's vocabulary
 
-When your output names a domain concept (in an issue title, a refactor proposal, a hypothesis, a test name), use the term as defined in `CONTEXT.md`. Don't drift to synonyms the glossary explicitly avoids.
+When your output names a domain concept (in an issue title, a refactor proposal, a hypothesis, a test name), use the term as defined in the glossary. Don't drift to synonyms the glossary explicitly avoids.
 
 If the concept you need isn't in the glossary yet, that's a signal: either you're inventing language the project doesn't use (reconsider) or there's a real gap (note it for `/domain-modeling`).
 

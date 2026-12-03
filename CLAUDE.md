@@ -8,7 +8,7 @@ Skills are organized into bucket folders under `skills/`:
 
 Every skill in `engineering/` or `productivity/` (the **promoted** buckets) must have a reference in the top-level `README.md` and an entry in `.claude-plugin/plugin.json`'s `skills` array (the Claude Code plugin ships exactly the promoted set). Skills in `misc/`, `in-progress/`, and `deprecated/` must not appear in either.
 
-Install commands are copied verbatim from [.agents/install-block.md](./.agents/install-block.md). `.claude-plugin/marketplace.json` makes the repo its own single-plugin marketplace under the name `wxitzxg`; the plugin inside it is `fore`. Run `claude plugin validate . --strict` after touching either manifest. Why a Claude plugin but not (yet) a Codex one lives in [.agents/adr/0002-ship-as-a-claude-code-plugin.md](./.agents/adr/0002-ship-as-a-claude-code-plugin.md).
+Install commands are copied verbatim from [.agents/install-block.md](./.agents/install-block.md). `.claude-plugin/marketplace.json` makes the repo its own single-plugin marketplace under the name `wxitzxg`; the plugin inside it is `fore`. Run `claude plugin validate . --strict` after touching either manifest. Why a Claude plugin but not (yet) a Codex one lives in [docs/architecture/adr/0002-ship-as-a-claude-code-plugin.md](./docs/architecture/adr/0002-ship-as-a-claude-code-plugin.md).
 
 Each skill entry in the top-level `README.md` must link the skill name to its `SKILL.md`.
 
@@ -38,6 +38,6 @@ Issues are tracked as GitHub issues in wxitzxg/fore, operated via the `gh` CLI. 
 
 Five canonical triage roles map 1:1 to the default label strings: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`. Issues are judged against [`SCOPE.md`](./SCOPE.md).
 
-### Domain docs
+### Architecture docs
 
-Single-context: `CONTEXT.md` at the repo root, ADRs under `.agents/adr/`. See `docs/agents/domain.md`.
+Single-context: the baseline, glossary, and ADRs live under `docs/architecture/`. See `docs/agents/architecture.md` and `docs/agents/domain.md`.

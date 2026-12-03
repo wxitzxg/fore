@@ -48,7 +48,7 @@ The skill draws a hard line between a finding and a verified finding. Every cand
 
 **What if the repo has no architecture baseline?**
 
-The review still runs. The skill reads the legacy locations (`GLOSSARY.md`, `CONTEXT.md`, `docs/adr/`, `docs/decisions/`), then reads the touched modules, and labels every positioning conclusion `inferred`. An inferred finding can still block when it rests on a concrete failure path, but "violates baseline" is only claimed when a baseline entry is there to cite. The report names the gap so the baseline can be produced.
+The review still runs. The skill reads the new layout only, so a missing baseline means it reads the touched modules and labels every positioning conclusion `inferred`. An inferred finding can still block when it rests on a concrete failure path, but "violates baseline" is only claimed when a baseline entry is there to cite. The report names the gap so the baseline can be produced.
 
 **Can it review a GitHub pull request?**
 

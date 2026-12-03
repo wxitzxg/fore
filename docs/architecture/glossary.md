@@ -22,12 +22,29 @@ _Avoid_: spec document (it lives on the tracker as an **Issue**, not as a file i
 **Triage role**:
 A canonical state-machine label applied to an **Issue** during triage (e.g. `needs-triage`, `ready-for-afk`). Each role maps to a real label string in the **Issue tracker** via `docs/agents/triage-labels.md`.
 
+**Scope boundary**:
+The limit of the decisions a design session may settle. It has two independent axes.
+
+**Horizontal scope boundary**:
+The boundary between the module or repository the session owns and neighbouring modules or repositories. A session may decide how to consume an existing capability across this boundary, but not change the neighbour that owns it.
+
+**Vertical scope boundary**:
+The boundary between development design and management decisions. Development design treats settled management decisions as inputs and records unresolved ones as explicit assumptions rather than deciding them.
+
+**Management decision**:
+A decision about whether work should happen, its priority, schedule, staffing, ownership between teams, or business acceptance. It is distinct from a decision about how to design or implement the work.
+
+**Architecture baseline**:
+A shared statement of the current module boundaries, module responsibilities, and architectural restrictions. It records the existing architecture rather than proposing a target architecture.
+
 ## Relationships
 
 - An **Issue tracker** holds many **Issues**
 - An **Issue** carries one **Triage role** at a time
 - A **Spec** is an **Issue** (published by `to-spec`, parent of the tickets `to-tickets` produces)
 - A **Decision ticket** is an **Issue** (a child of a `wayfinder:map`)
+- A **Scope boundary** has two independent axes: **horizontal** and **vertical**
+- An **Architecture baseline** records module boundaries, responsibilities, and restrictions
 
 ## Flagged ambiguities
 
