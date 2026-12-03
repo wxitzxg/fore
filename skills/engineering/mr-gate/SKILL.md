@@ -41,13 +41,17 @@ A missing description, a failing pipeline, and a formatting failure are findings
 
 ## 4. Load context
 
-Read every source that exists, in this order: `docs/architecture/baseline.md` (curated zone first, then derived), `docs/architecture/glossary.md`, `docs/architecture/adr/`, and `CONVENTIONS.md` / `CODING_STANDARDS.md` / `CONTRIBUTING.md`. Do not fall back to a legacy path.
+When `docs/architecture/baseline.md` is missing from the worktree, **refuse the review**: stop before dispatching the axes, read no legacy path, and name the baseline as the missing gate. Point at `/setup` when legacy documents (`GLOSSARY.md`, `CONTEXT.md`, `docs/adr/`, `.agents/adr/`, `docs/decisions/`) exist, and at `/fencewright` on a fresh repo. A missing baseline is not an `Approve`, a `Request changes`, or a `Blocked by preflight`; it is a refusal to review.
 
-Build the **baseline slice** for the touched modules: responsibility, non-responsibility, allowed dependencies, entry points, red lines, relevant ADRs. A module without an entry is reviewed from its code and public interface, and its conclusions are labelled **inferred**.
+Read every source that exists, in this order: `docs/architecture/baseline.md` (curated zone first, then derived), `docs/architecture/glossary.md`, `docs/architecture/adr/`, and `CONVENTIONS.md` / `CODING_STANDARDS.md` / `CONTRIBUTING.md`. Parse the baseline against [BASELINE-FORMAT.md](../fencewright/BASELINE-FORMAT.md) and do not invent a second schema. Do not fall back to a legacy path.
+
+Build the **baseline slice** for the touched modules: responsibility, positioning, non-responsibility, allowed and forbidden dependencies, entry points, seam contracts, red lines, relevant ADRs. A module without an entry is reviewed from its code and public interface, and its conclusions are labelled **inferred**.
+
+Record a baseline that is stale about pre-existing code as a **gap**, never a blocking finding. When the diff redefines a module's positioning, entry point, dependency, seam contract, or red line and `docs/architecture/baseline.md` has no matching change, that is **blocking**.
 
 Write the claimed intent in one sentence from the title, description, linked issues, and commits. An empty description makes the intent `inferred`.
 
-**Done when** every touched module has a cited entry or an `inferred` label, and the intent has a source.
+**Done when** the baseline gate passed, every touched module has a cited entry or an `inferred` label, every stale pre-existing fact is recorded as a gap, and the intent has a source.
 
 ## 5. Dispatch the axes
 
@@ -73,13 +77,13 @@ Drop rejected findings, apply downgrades, and recompute the decision. `should-fi
 | At least one confirmed blocking finding | `Request changes` |
 | No blocking findings | `Approve` |
 
-A blocking finding cites a baseline entry, an ADR, a documented convention, or a concrete failure path. A preference is `should-fix` or `nit`; seniority and deadlines do not soften a blocking finding.
+A blocking finding cites a baseline entry, an ADR, a documented convention, or a concrete failure path. A redefinition of positioning, an entry point, a dependency, a seam contract, or a red line is blocking even when the old baseline entry is thin or absent, because the change needs a matching baseline diff. A preference is `should-fix` or `nit`; seniority and deadlines do not soften a blocking finding.
 
 **Done when** the decision follows from the verified findings, and the report names the rule that produced it.
 
 ## 8. Draft
 
-Follow [OUTPUT-FORMAT.md](OUTPUT-FORMAT.md): decision first, findings by axis with evidence, why, and fix, then an ordered fix plan for the blocking items. Group `should-fix` and `nit` findings into follow-up issues by module or theme; a pre-existing problem goes to an issue, never the blocking list.
+Follow [OUTPUT-FORMAT.md](OUTPUT-FORMAT.md): decision first, findings by axis with evidence, why, and fix, then an ordered fix plan for the blocking items. Group `should-fix` and `nit` findings into follow-up issues by module or theme; a pre-existing problem goes to an issue or a baseline gap, never the blocking list.
 
 **Done when** the draft note and the proposed issue list are ready to read.
 
