@@ -4,7 +4,7 @@ description: "Review another author's merge request as an architecture gate: fou
 disable-model-invocation: true
 ---
 
-A merge request you did not write is a **gate**: it ends in `Request changes`, `Approve`, or `Blocked by preflight`, and every **blocking** finding is verified before it stops the merge. Everything non-blocking becomes a **follow-up issue**. The gate ends at a decision and a draft; editing, pushing, and merging stay with the author and the user.
+A merge request you did not write is a **gate**: it ends in `Request changes`, `Approve`, `Blocked by preflight`, or `Refused` when the baseline is missing, and every **blocking** finding is verified before it stops the merge. Everything non-blocking becomes a **follow-up issue**. The gate ends at a decision and a draft; editing, pushing, and merging stay with the author and the user.
 
 Read [REVIEW-RUBRIC.md](REVIEW-RUBRIC.md) for the axes and blocking criteria. Read [OUTPUT-FORMAT.md](OUTPUT-FORMAT.md) before drafting.
 

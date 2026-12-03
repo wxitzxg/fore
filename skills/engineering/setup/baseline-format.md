@@ -158,9 +158,9 @@ Evidence-cell changes, the provenance timestamp, and row order are not drift. A 
 
 ## Fresh and legacy repos
 
-On a fresh repo, create `docs/architecture/` and this file's skeleton, then fill it through the scan and confirmation steps. Do not create `glossary.md` or `adr/`; `domain-modeling` creates those lazily.
+On a fresh repo, create `docs/architecture/` and the baseline skeleton defined above, then fill it through the scan and confirmation steps. Do not create `glossary.md` or `adr/`; `domain-modeling` creates those lazily.
 
-When the legacy layout exists and `docs/architecture/` does not, do not write this file. `/fencewright` refuses and points at `/setup`.
+When the legacy layout exists and `docs/architecture/` does not, do not write `docs/architecture/baseline.md`. `/fencewright` refuses and points at `/setup`.
 
 ## Consumers
 
