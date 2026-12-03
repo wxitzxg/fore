@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 A baseline has two zones. The **derived** zone is what the repo *is*: its modules, module-to-module dependency edges, and external entry points, scanned at module and package level. The **curated** zone is what the modules are *meant* to be: responsibility, non-responsibility, allowed and forbidden dependencies, seam contract, cross-repo ownership, and global red lines. The scan owns the derived zone. People confirm the curated zone, one section at a time.
 
-Read `docs/agents/baseline-format.md` before writing. It fixes the zone markers, table columns, curated field labels, and drift definition; this skill owns that schema.
+Read `docs/agents/baseline-format.md` before writing. It fixes the zone markers, table columns, curated field labels, and drift definition; this skill owns that schema. When that file is missing, stop and tell the user to run `/setup` first; this skill does not bootstrap the shared schema.
 
 The scan reads build files, module directories, package declarations, cross-module imports, and module READMEs. It does not read method bodies, measure code style, or detect duplicate code. It records the architecture that exists, never a target architecture.
 

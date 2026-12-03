@@ -20,7 +20,7 @@ Reach for it on a repo that has no `docs/architecture/baseline.md`, and again wh
 
 ## Prerequisites
 
-Run it from the repository root. It writes `docs/architecture/baseline.md`, and creates `docs/architecture/` on a fresh repo; it does not create `glossary.md` or `adr/`, which [domain-modeling](./domain-modeling.md) creates lazily. The schema every consumer parses against lives at `docs/agents/baseline-format.md`, which [setup](./setup.md) writes from its seed.
+Run [setup](./setup.md) first: it writes `docs/agents/architecture.md` and `docs/agents/baseline-format.md`, the consumer contract and the schema every consumer parses against. Then run it from the repository root. It writes `docs/architecture/baseline.md`, and creates `docs/architecture/` on a fresh repo; it does not create `glossary.md` or `adr/`, which [domain-modeling](./domain-modeling.md) creates lazily.
 
 An unmigrated legacy layout blocks it. When root `GLOSSARY.md`, `CONTEXT.md`, `GLOSSARY-MAP.md`, `CONTEXT-MAP.md`, `docs/adr/`, `.agents/adr/`, `docs/decisions/`, or a per-context `src/*/GLOSSARY.md`, `src/*/CONTEXT.md`, or `src/*/docs/adr/` exists and `docs/architecture/` does not, it writes nothing and points at `/setup`.
 
