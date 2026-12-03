@@ -1,0 +1,5 @@
+interface:
+  display_name: "Fencewright"
+  short_description: "Scan a repo and write its architecture baseline"
+policy:
+  allow_implicit_invocation: false
