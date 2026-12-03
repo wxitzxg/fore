@@ -17,7 +17,7 @@ Type `/fence-walker`, or the agent reaches for it automatically when a session c
 
 ## Prerequisites
 
-It needs `docs/architecture/baseline.md` with a valid curated zone. When the file or the `docs/architecture/` directory is missing, it writes nothing and points at `/fencewright` on a fresh repo, or at [setup](./setup.md) when legacy architecture documents exist. It never creates the layout or the file.
+It reads `docs/agents/architecture.md` first for the layout and the paths, then reads the baseline it names. That baseline needs a valid curated zone. When the file or the `docs/architecture/` directory is missing, it writes nothing and points at `/fencewright` on a fresh repo, or at [setup](./setup.md) when legacy architecture documents exist. It never creates the layout or the file.
 
 ## A positioning decision, not a fact
 

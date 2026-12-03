@@ -43,7 +43,7 @@ A missing description, a failing pipeline, and a formatting failure are findings
 
 When `docs/architecture/baseline.md` is missing from the worktree, **refuse the review**: stop before dispatching the axes, read no legacy path, and name the baseline as the missing gate. Point at `/setup` when legacy documents (`GLOSSARY.md`, `CONTEXT.md`, `docs/adr/`, `.agents/adr/`, `docs/decisions/`) exist, and at `/fencewright` on a fresh repo. A missing baseline is not an `Approve`, a `Request changes`, or a `Blocked by preflight`; it is a refusal to review.
 
-Read every source that exists, in this order: `docs/architecture/baseline.md` (curated zone first, then derived), `docs/architecture/glossary.md`, `docs/architecture/adr/`, and `CONVENTIONS.md` / `CODING_STANDARDS.md` / `CONTRIBUTING.md`. Parse the baseline against [BASELINE-FORMAT.md](../fencewright/BASELINE-FORMAT.md) and do not invent a second schema. Do not fall back to a legacy path.
+Read `docs/agents/architecture.md` first. It is the single source for the layout and the read order, including the multi-context glossary map. Then read the sources it names: the baseline (curated zone first, then derived), the glossary or the glossary the map names, the ADRs, and the conventions. Parse the baseline against [BASELINE-FORMAT.md](../fencewright/BASELINE-FORMAT.md) and do not invent a second schema. Do not fall back to a legacy path.
 
 Build the **baseline slice** for the touched modules: responsibility, positioning, non-responsibility, allowed and forbidden dependencies, entry points, seam contracts, red lines, relevant ADRs. A module without an entry is reviewed from its code and public interface, and its conclusions are labelled **inferred**.
 

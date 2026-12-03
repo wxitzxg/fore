@@ -4,7 +4,7 @@ The four axes below are the review's reference. Each axis agent reads only its o
 
 ## Baseline gate
 
-If `docs/architecture/baseline.md` is missing, the review refuses before any axis agent starts. There is no `inferred` fallback and no legacy path to read: point at `/setup` when legacy documents exist, and at `/fencewright` on a fresh repo.
+Read `docs/agents/architecture.md` first. It states the layout and the read order. If the baseline it names is missing, the review refuses before any axis agent starts. There is no `inferred` fallback and no legacy path to read: point at `/setup` when legacy documents exist, and at `/fencewright` on a fresh repo.
 
 ## Severity
 

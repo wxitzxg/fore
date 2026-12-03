@@ -13,7 +13,7 @@ The baseline has two zones. The **derived** zone is machine-scanned current shap
 
 ## 1. Load the baseline
 
-Read `docs/architecture/baseline.md`: curated zone first, then derived. Note every module anchor, the values of its six fields, and the global red lines. That is the before state.
+Read `docs/agents/architecture.md` first. It is the single source for the layout and the paths, including the multi-context glossary map. Then read the baseline it names: curated zone first, then derived. Note every module anchor, the values of its six fields, and the global red lines. That is the before state.
 
 When the file or the `docs/architecture/` directory is missing, write nothing and tell the user to run `/fencewright` on a fresh repo, or `/setup` when legacy architecture documents are present. This skill never creates the layout or the file.
 
