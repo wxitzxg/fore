@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 A merge request handed to this skill is a **gate**. In **review** mode, a request from another author is judged along four axes: it ends in `Request changes`, `Approve`, or `Blocked by preflight`, and every **blocking** finding is verified before it stops the merge. Everything non-blocking becomes a **follow-up issue**. The review gate ends at a decision and a draft; editing, pushing, and merging stay with the author and the user.
 
-In **guard** mode, a request whose target matches `release/*` ends in `Merged`, `Rejected by gate`, or `Blocked by preflight`: no axes, no agents, and no worktree, the repo's release merge tool runs the checks, and a pass ends in the merge itself. Read [GUARD-MODE.md](GUARD-MODE.md) when the target matches and the user did not ask for a review; that file is the whole guard path.
+In **guard** mode, a request whose target matches `release/*` ends in `Merged`, `Rejected by gate`, or `Blocked by preflight`: no axes, no agents, and no worktree, the repo's release merge tool runs the checks, and a pass ends in the merge itself. Read [GUARD-MODE.md](GUARD-MODE.md) when the target matches and the user did not ask for a review.
 
 Read [REVIEW-RUBRIC.md](REVIEW-RUBRIC.md) for the axes and blocking criteria. Read [OUTPUT-FORMAT.md](OUTPUT-FORMAT.md) before drafting.
 

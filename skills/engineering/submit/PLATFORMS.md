@@ -1,6 +1,6 @@
 # Platforms
 
-Platform-specific resolution for `submit`: the tracker, the base branch, issue verification, the existing-request check, and the command that opens the request. Read this file when the main skill reaches platform resolution.
+Platform-specific resolution for `submit`. Read this file when the main skill reaches platform resolution.
 
 ## Tracker and target
 
