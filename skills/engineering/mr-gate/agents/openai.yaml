@@ -1,5 +1,5 @@
 interface:
   display_name: "MR Gate"
-  short_description: "Gate a merge request on architecture and quality"
+  short_description: "Gate a merge request: architecture review, or release guard through the repo's merge tool"
 policy:
   allow_implicit_invocation: false
