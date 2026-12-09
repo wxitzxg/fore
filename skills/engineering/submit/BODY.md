@@ -23,7 +23,7 @@ Closes #3
 Closes #4
 ```
 
-The summary is a picture, not a paragraph: pick the smallest view that carries the point, place each visual next to the short text it supports, and keep only the calls, files, props, and boundaries the reviewer needs.
+The summary is a picture, not a paragraph: place each visual next to the short text it supports, and keep only what the reviewer needs.
 
 A one-way door is a destructive or hard-to-reverse change; a two-way door is cheap to roll back.
 

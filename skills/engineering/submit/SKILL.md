@@ -6,9 +6,9 @@ disable-model-invocation: true
 
 # Submit
 
-Ship what implement just built. Submit puts the work on a reviewable branch in `origin`, opens one request, and prints its link. You merge it by hand afterward; submit never merges.
+Ship what implement just built: push the branch to `origin`, open one request, and print its link. The user merges by hand; submit never merges.
 
-Every decision that is yours lands in one gate, answered in a single turn: commit the uncommitted work, get it onto the right branch, name the request, pick the issues it closes, and confirm. Nothing writes before that gate, and nothing is asked twice.
+Every decision that is yours lands in one gate, answered in a single turn. Nothing writes before that gate, and nothing is asked twice.
 
 ## The gate
 
@@ -22,9 +22,9 @@ One `AskUserQuestion`, composed from the state detected on the way in. Each poin
 | Closes | an issue candidate exists | `Close #<n> <title>` (one per candidate, first is default), `None` |
 | Create | always | `Create` (default), `Cancel` |
 
-`AskUserQuestion` holds four questions. When a dirty tree and the default branch coincide, the Commit and Branch points merge into one landing question and a worktree is not offered there, because a worktree does not carry uncommitted changes, which would stay behind on the default branch.
+`AskUserQuestion` holds four questions. When a dirty tree and the default branch coincide, the Commit and Branch points merge into one landing question without the worktree option: a worktree does not carry uncommitted changes.
 
-A custom title or an issue number not listed arrives through `Other` in the same turn. There is no second prompt.
+Custom titles and unlisted issue numbers arrive through `Other`; there is no second prompt.
 
 ## Resolve before the gate
 
@@ -37,7 +37,7 @@ git status --porcelain          # non-empty means dirty, untracked files include
 git rev-parse --abbrev-ref HEAD
 ```
 
-2. **Platform, base, and existing request.** Read [PLATFORMS.md](PLATFORMS.md) now. It resolves the tracker, refuses any remote but `origin`, derives `<owner>/<repo>`, confirms the base branch, and checks for an existing request. Stop on its non-GitHub/GitLab message, or when a request already exists: print its link and stop.
+2. **Platform, base, and existing request.** Read [PLATFORMS.md](PLATFORMS.md) now; stop with its message when the tracker is unidentified or a request already exists.
 
 3. **Issue candidates.** Collect in this order, stopping at the first level that yields anything. The gate settles them.
 
@@ -65,7 +65,7 @@ Carry out the answers, in order:
    - Commit: add the files this session produced with named paths, and use `git add -A` only when the tree holds nothing unrelated. Then `git commit` with a message derived from the session (the ticket title, or the work's theme).
    - On the default branch: `git switch -c <name>` first, so the commit lands off the default branch; or open a worktree through the `worktree` skill when the tree was clean and the user picked `Worktree`, then resume from that branch.
 
-   A `New branch` on a default branch with no commits yet still works: the first commit lands on the new branch and the default branch stays unborn.
+   A `New branch` on an unborn default branch still works: the first commit lands on the new branch.
 
 2. **Body.** Write the body to a temp file following [BODY.md](BODY.md).
 
@@ -83,8 +83,7 @@ A non-fast-forward rejection stops here:
 
 ## Boundaries
 
-- You push and open; the user merges by hand and keeps control of CI.
-- Never force push, and no flag enables it.
+- Submit never merges or force pushes; no flag enables either.
 - Target `origin` only; the base branch must live inside `origin`.
-- The request closes exactly the issues picked in the gate, and nothing else.
-- One request per branch. If one already exists, open, merged, or closed, return its link and stop.
+- The request closes exactly the issues picked in the gate.
+- One request per branch, in any state: return its link and stop.

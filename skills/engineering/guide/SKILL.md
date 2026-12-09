@@ -113,7 +113,7 @@ Off the main flow entirely.
 - **`/teach`**: learn a concept over multiple sessions, using the current directory as a stateful workspace.
 - **`/writing-for-agents`** is the reference for writing documents agents consume: skills, AGENTS.md, pointed-at docs.
 - **`/worktree`**: open a git worktree, an isolated copy of the repo on its own branch, named from what you're about to do rather than a fixed template. Reach for it when you want a clean room for a task without touching the working checkout.
-- **`/mr-gate`** reviews a merge request from **another author** as an **architecture gate**: four axes (architecture and placement, design and reuse, correctness and tests, intent and scope), verified blocking findings, and one of three decisions. It refuses to review without `docs/architecture/baseline.md`, and cites that baseline's entries in its findings. It is the counterpart to `/code-review`: that one is your own self-check, this one is the gate on work you did not write. Everything non-blocking becomes a follow-up issue.
+- **`/mr-gate`** reviews a merge request from **another author** as an **architecture gate**: four axes (architecture and placement, design and reuse, correctness and tests, intent and scope), verified blocking findings, and one of four decisions; it refuses without `docs/architecture/baseline.md` and cites that baseline's entries in its findings. It is the counterpart to `/code-review`: that one is your own self-check, this one is the gate on work you did not write. Everything non-blocking becomes a follow-up issue. A request targeting `release/*` takes the **guard** path instead: no axes, the repo's release merge tool runs the checks, and a pass ends in the merge itself.
 
 ## Precondition
 
