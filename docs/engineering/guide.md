@@ -22,13 +22,16 @@ The router names skills; it does not install them. Everything it points at has t
 
 The tracker-dependent routes (triage, `to-spec`, `to-tickets`, `implement`) assume [setup](./setup.md) has already configured an issue tracker in the repo. The router will happily recommend them before that has happened.
 
+The design and build routes also assume `docs/architecture/baseline.md`. [fencewright](./fencewright.md) writes it after setup, and the consumers refuse to start without it.
+
 ## Flows, not skills
 
-The word the skill gives you to think with is **flow**: a path *through* the skills, not a single one. Naming your situation places you on a flow at a step, which is a different answer from "here is the skill that matches your keywords". Five kinds of route exist, and the skill itself carries them in full:
+The word the skill gives you to think with is **flow**: a path *through* the skills, not a single one. Naming your situation places you on a flow at a step, which is a different answer from "here is the skill that matches your keywords". Six kinds of route exist, and the skill itself carries them in full:
 
 - **The main flow**, idea to ship: grill, explicit close where you choose the branch, spec, tickets, implement (one ticket at a time, or the whole task graph in parallel with [implement-spec](./implement-spec.md)), review, then [retro](./retro.md), which feeds what the build taught back into the agent's environment. Two branches sit inside it: a prototype detour when a question needs runnable code to settle, and the spec-and-tickets split, which only earns its cost on a multi-session build and starts only when you type `/to-spec` and `/to-tickets` yourself.
 - **On-ramps**, for a situation that generates work and then merges onto the main flow: incoming bug reports, something broken, or an effort too foggy and too large to hold in one session.
 - **Codebase health**, upkeep rather than feature work: [improve-codebase-architecture](https://aihero.dev/skills-improve-codebase-architecture) surveys the code for deepening opportunities, and each one it finds re-enters the main flow as an idea.
+- **An architecture baseline underneath**, the boundary document the design and build skills read: [fencewright](./fencewright.md) scans and refreshes it, [fence-walker](./fence-walker.md) records a settled positioning decision in its curated zone as a sidecar, and [mr-gate](./mr-gate.md) reads it as the gate. [setup](./setup.md) migrates the layout first and writes the contract.
 - **Standalones**, off every flow, reached for on their own terms: the prototype, the questionnaire, the research run.
 - **A vocabulary layer underneath**, the two references the other skills pull in when the words rather than the process are the problem.
 
@@ -54,7 +57,7 @@ People keep asking for one in the README. This skill is that list: it is what it
 
 **It told me half the skills aren't installed.**
 
-A known bug, unfixed. Most of the skills the router routes you through set `disable-model-invocation: true`, which means the harness leaves them out of the skill list it injects into the agent's context. The agent reads that list as exhaustive and reports them missing. One reported session had it declare the whole spec-and-tickets flow absent and reroute to bare `/grilling` and `/tdd`. Sixteen of the plugin's twenty-seven skills carry the flag, so this is the common case rather than an edge. They are installed. Type the slash command anyway, or check `.claude-plugin/plugin.json`, which is the authority on what is present.
+A known bug, unfixed. Most of the skills the router routes you through set `disable-model-invocation: true`, which means the harness leaves them out of the skill list it injects into the agent's context. The agent reads that list as exhaustive and reports them missing. One reported session had it declare the whole spec-and-tickets flow absent and reroute to bare `/grilling` and `/tdd`. Twenty of the plugin's thirty-one skills carry the flag, so this is the common case rather than an edge. They are installed. Type the slash command anyway, or check `.claude-plugin/plugin.json`, which is the authority on what is present.
 
 **It described a skill's behaviour, and the skill doesn't do that.**
 
@@ -86,6 +89,6 @@ Check the changelog for a rename before assuming it is gone. `writing-great-skil
 
 ## Where it fits
 
-`guide` is a **standalone router** that sits over the whole set. It is never a step in a chain; it points into every chain, and it is the node the other docs pages link back to so none of them has to redraw the graph. From here you most often land on [grill-with-docs](./grill-with-docs.md), the head of the main flow, or [triage](./triage.md), the on-ramp for work that arrived rather than work you started.
+`guide` is a **standalone router** that sits over the whole set. It is never a step in a chain; it points into every chain, and it is the node the other docs pages link back to so none of them has to redraw the graph. From here you most often land on [grill-with-docs](./grill-with-docs.md), the head of the main flow, or [triage](./triage.md), the on-ramp for work that arrived rather than work you started. The boundary layer it places underneath the design and build steps is [fencewright](./fencewright.md) and [fence-walker](./fence-walker.md).
 
 It is a secondary source over the skills it describes. Where the router and a `SKILL.md` disagree, the `SKILL.md` is right.

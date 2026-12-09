@@ -18,6 +18,14 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 **Implementer subagents** should be run in the background where possible for maximum concurrency.
 
+## Baseline gate
+
+`docs/architecture/baseline.md` is a hard gate. When it is missing, refuse to run before creating the integration branch or dispatching any implementer: name the baseline as the missing gate, and point at `/setup` when legacy architecture documents exist (`GLOSSARY.md`, `CONTEXT.md`, `GLOSSARY-MAP.md`, `CONTEXT-MAP.md`, `docs/adr/`, `.agents/adr/`, `docs/decisions/`), or at `/fencewright` on a fresh repo.
+
+Call the Skill tool with "fence-walker" at the start, so a positioning decision that settles during the run lands in the curated zone as it happens.
+
+Read the baseline slice for every module the tickets touch: the curated zone first, then the derived zone, in the order `docs/agents/architecture.md` fixes. A module with no curated entry is `inferred`. Every implementer brief carries that slice, so each implementer builds inside the module's responsibility, allowed dependencies, seam contract, and the global red lines.
+
 ## Steps
 
 1. Read the spec and tickets to understand the task graph.
@@ -27,6 +35,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 3. Create the integration branch off the default branch, never on it. If you are on `main` (or `master`), name it first: one `AskUserQuestion`, `Auto: <proposal>` (a kebab-case slug from the spec title) or `Type my own`, then `git switch -c <name>`.
 
 4. Use **implementer subagents** to implement each ticket, each in its own worktree on its own branch. Each implementer subagent:
+   - receives the baseline slice for the modules its ticket touches in its brief, and keeps the change inside their responsibility, allowed dependencies, seam contract, and the global red lines;
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
    - calls the Skill tool with `tdd` to build the ticket;
    - merges the integration branch tip into its own branch before reporting done
