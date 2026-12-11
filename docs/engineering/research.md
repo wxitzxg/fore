@@ -15,7 +15,7 @@ Reach for it when the next step is *finding something out* from outside the work
 | An external fact a decision is waiting on | `research` |
 | A decision made *with* you, by interview | [grilling](../productivity/grilling.md) |
 | A durable architecture decision, written into `docs/architecture/glossary.md` and ADRs | [grill-with-docs](./grill-with-docs.md) |
-| To find out whether an approach works in your codebase | [prototype](./prototype.md) |
+| To find out whether an approach works in your codebase | [grill-with-docs](./grill-with-docs.md) |
 | A plan too big to hold in one session | [wayfinder](./wayfinder.md) |
 
 The line between `research` and `grill-with-docs` is the **shelf life of what comes back**. Research produces short-lived assets: what this library's auth mechanism does as of this week. An ADR records a decision you keep. If what you are producing is a decision rather than a fact, you are grilling, not researching.

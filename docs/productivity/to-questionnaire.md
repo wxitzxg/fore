@@ -15,7 +15,7 @@ Reach for it when a decision is blocked on knowledge that lives in one other per
 | Your own head, unsharpened | [grill-me](./grill-me.md) |
 | The codebase | [grill-with-docs](../engineering/grill-with-docs.md) |
 | Someone else's head | `to-questionnaire` |
-| Nobody's head yet, the question needs something to react to | [prototype](../engineering/prototype.md) |
+| Nobody's head yet, the question needs something to react to | [grill-with-docs](../engineering/grill-with-docs.md) |
 
 The common case is a grilling session that stalls: some of what surfaced isn't yours to answer. Run `/to-questionnaire` in that same conversation to take those questions offline, then bring the answers back and carry on.
 

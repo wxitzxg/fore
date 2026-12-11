@@ -16,7 +16,7 @@ Reach for it on the hard ones: a bug that resists a first look, an intermittent 
 | A slow endpoint or a timing regression with a known before-and-after | This skill: it has a performance branch (measure a baseline, then bisect) |
 | "Where are the bottlenecks in this codebase?", no specific symptom | Not this skill. It diagnoses one known failure, it does not audit |
 | A raw bug report from someone else, not yet confirmed or written up | [triage](./triage.md) first |
-| Throwaway code to answer a design question, not chase a defect | [prototype](./prototype.md) |
+| Throwaway code to answer a design question, not chase a defect | grill on it: [grill-with-docs](./grill-with-docs.md) |
 | Building a planned behaviour test-first | [tdd](./tdd.md) |
 | Asking what would have prevented the bug, once it is fixed | [retro](./retro.md), run in the same session |
 | No good seam exists to lock the bug down | [improve-codebase-architecture](./improve-codebase-architecture.md), which you start yourself |

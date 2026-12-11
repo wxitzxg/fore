@@ -28,11 +28,11 @@ The design and build routes also assume `docs/architecture/baseline.md`. [fencew
 
 The word the skill gives you to think with is **flow**: a path *through* the skills, not a single one. Naming your situation places you on a flow at a step, which is a different answer from "here is the skill that matches your keywords". Six kinds of route exist, and the skill itself carries them in full:
 
-- **The main flow**, idea to ship: grill, explicit close where you choose the branch, spec, tickets, implement (one ticket at a time, or the whole task graph in parallel with [implement-spec](./implement-spec.md)), review, then [retro](./retro.md), which feeds what the build taught back into the agent's environment. Two branches sit inside it: a prototype detour when a question needs runnable code to settle, and the spec-and-tickets split, which only earns its cost on a multi-session build and starts only when you type `/to-spec` and `/to-tickets` yourself.
+- **The main flow**, idea to ship: grill, explicit close where you choose the branch, spec, tickets, implement (one ticket at a time, or the whole task graph in parallel with [implement-spec](./implement-spec.md)), review, then [retro](./retro.md), which feeds what the build taught back into the agent's environment. One branch sits inside it: the spec-and-tickets split, which only earns its cost on a multi-session build and starts only when you type `/to-spec` and `/to-tickets` yourself.
 - **On-ramps**, for a situation that generates work and then merges onto the main flow: incoming bug reports, something broken, or an effort too foggy and too large to hold in one session.
 - **Codebase health**, upkeep rather than feature work: [improve-codebase-architecture](https://aihero.dev/skills-improve-codebase-architecture) surveys the code for deepening opportunities, and each one it finds re-enters the main flow as an idea.
 - **An architecture baseline underneath**, the boundary document the design and build skills read: [fencewright](./fencewright.md) scans and refreshes it, [fence-walker](./fence-walker.md) records a settled positioning decision in its curated zone as a sidecar, and [mr-gate](./mr-gate.md) reads it as the gate. [setup](./setup.md) migrates the layout first and writes the contract.
-- **Standalones**, off every flow, reached for on their own terms: the prototype, the questionnaire, the research run.
+- **Standalones**, off every flow, reached for on their own terms: the questionnaire, the research run.
 - **A vocabulary layer underneath**, the two references the other skills pull in when the words rather than the process are the problem.
 
 ## The phase boundary

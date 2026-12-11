@@ -1,3 +1,5 @@
+> **Archived.** The `prototype` skill was removed in fore 0.3.1: a prototype is heavy work, and the maintainer never used it. There is no replacement; design questions that talking cannot settle were wayfinder's `prototype` ticket type, and wayfinder's ticket types are now `research`/`grilling`/`task`. This page is kept so links to it keep resolving.
+
 ## What it does
 
 `prototype` writes **throwaway code that answers a question**: does this state model feel right, or what should this screen look like. The question comes first and decides the shape of everything that follows; a prototype that answers the wrong question is pure waste, however good it looks.

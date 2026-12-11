@@ -17,7 +17,7 @@ Typing `/grilling` directly gets you the plain interview and nothing else. Where
 | You aren't working in a working directory | [grill-me](./grill-me.md): the same session, under a name the agent will never fire by itself |
 | You are in a working directory | [grill-with-docs](../engineering/grill-with-docs.md): the same session, and it writes `docs/architecture/glossary.md` and ADRs as it goes |
 | An effort too big to hold in one session | [wayfinder](../engineering/wayfinder.md): it charts a map and runs grilling inside the decision tickets |
-| A question that talking cannot settle: how something should look or feel | [prototype](../engineering/prototype.md): build the throwaway version, then come back |
+| A question that talking cannot settle: how something should look or feel | spell out the options and pick one in the interview; there is no throwaway-build escape hatch any more |
 | A skill of your own that needs an interview | Invoke `/grilling` from it, rather than writing another interview |
 
 ## Prerequisites

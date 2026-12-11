@@ -32,7 +32,7 @@ The opposite error is real but rarer: staying in the interview so long you never
 
 Some questions can be answered by talking. Others can't, and no amount of grilling will get you there.
 
-"One long form or three pages?" and "how should this interaction feel?" are **ungrillable**: they need something to react to. When you hit one, stop grilling. Build the throwaway version with [prototype](../engineering/prototype.md), look at it, then come back and answer in one line.
+"One long form or three pages?" and "how should this interaction feel?" are **ungrillable**: they need something to react to. When you hit one, stop grilling. Spell out the candidate options, pick one together, and answer in one line.
 
 Talking your way through an ungrillable question is where sessions balloon. The agent keeps rephrasing, you keep guessing, and the scope grows to fill the uncertainty.
 
@@ -55,7 +55,7 @@ Usually the scope was too large. Ask the agent to break the work into smaller pi
 No. One question at a time is the default, because answers to earlier questions often change what the later ones should have asked.
 
 **What if I genuinely don't know the answer?**
-Say so. "I don't know" is a real answer, and a question you can't answer is usually a sign to prototype rather than to guess.
+Say so. "I don't know" is a real answer, and a question you can't answer is usually a sign the options need spelling out rather than guessing at.
 
 **Do I start a fresh session before writing the spec?**
 No. The value of the session is the context you just built. Hand the same conversation straight to [to-spec](../engineering/to-spec.md).
