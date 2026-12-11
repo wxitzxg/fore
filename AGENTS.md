@@ -1,12 +1,14 @@
 Skills are organized into bucket folders under `skills/`:
 
-- `engineering/`: daily code work
-- `productivity/`: daily non-code workflow tools
-- `misc/`: kept around but rarely used, not promoted
+- `engineering/`: daily code work, grouped into four stage buckets: `discover/`, `design/`, `build/`, `ship/`
+- `productivity/`: daily non-pipeline workflow tools, not code-specific
+- `misc/`: the shelf for rarely-used-but-wanted skills
 - `in-progress/`: beta: public on purpose, feedback wanted, not shipped in the plugin
 - `deprecated/`: no longer used
 
 Every skill in `engineering/` or `productivity/` (the **promoted** buckets) must have a reference in the top-level `README.md` and an entry in `.claude-plugin/plugin.json`'s `skills` array (the Claude Code plugin ships exactly the promoted set). Skills in `misc/`, `in-progress/`, and `deprecated/` must not appear in either.
+
+`misc/` is a shelf, not a beta program: skills rest there unused-but-kept, with no plugin entry and no docs page, and get promoted back into `engineering/` or `productivity/` when usage justifies it. Its `README.md` is a flat list; when the shelf reaches 15+ skills, that triggers a review of what to promote or remove, not a re-sort.
 
 Install commands are copied verbatim from [.agents/install-block.md](./.agents/install-block.md). `.claude-plugin/marketplace.json` makes the repo its own single-plugin marketplace under the name `wxitzxg`; the plugin inside it is `fore`. Run `claude plugin validate . --strict` after touching either manifest. Why a Claude plugin but not (yet) a Codex one lives in [docs/architecture/adr/0002-ship-as-a-claude-code-plugin.md](./docs/architecture/adr/0002-ship-as-a-claude-code-plugin.md).
 
@@ -18,7 +20,7 @@ Skills in `engineering/` and `productivity/` also have a human-facing docs page 
 
 Every `SKILL.md` is either user-invoked (`disable-model-invocation: true` plus `policy.allow_implicit_invocation: false` in `agents/openai.yaml`, reachable only by the human) or model-invoked (model- or user-reachable). See [.agents/invocation.md](./.agents/invocation.md).
 
-[`guide`](./skills/engineering/guide/SKILL.md) is the router that maps every user-reachable skill and how they relate. The same trigger that re-syncs a docs page applies to it: whenever you add, rename, remove, or change how a user-reachable skill fits the flows, re-read `guide`'s `SKILL.md` and update it so the map stays accurate: a new skill it never mentions, or a stale one it still routes to, is a router that lies.
+[`guide`](./skills/productivity/guide/SKILL.md) is the router that maps every user-reachable skill and how they relate. The same trigger that re-syncs a docs page applies to it: whenever you add, rename, remove, or change how a user-reachable skill fits the flows, re-read `guide`'s `SKILL.md` and update it so the map stays accurate: a new skill it never mentions, or a stale one it still routes to, is a router that lies.
 
 `scripts/link-skills.sh` is a maintainer-only dev script sitting outside the normal editing flow. It links every skill outside `deprecated/` and `misc/` into the local harness skill directories (`~/.claude/skills`, `~/.agents/skills`) as symlinks into this repo, so a `git pull` keeps installed skills current.
 
