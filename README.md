@@ -204,6 +204,8 @@ Skills for code work, walked end to end by the [guide](./skills/productivity/gui
 
 - **[domain-modeling](./skills/engineering/discover/domain-modeling/SKILL.md)**: Actively build and sharpen a project's domain model: challenge terms against the glossary, stress-test with edge-case scenarios, and update `docs/architecture/glossary.md` and ADRs inline.
 
+Cross-stage tools this stage keeps at hand, physically in [productivity](./skills/productivity/README.md): [grilling](./skills/productivity/grilling/SKILL.md), the interview primitive under both grills, and [research](./skills/productivity/research/SKILL.md), background-agent reading legwork.
+
 #### Design
 
 **User-invoked**
@@ -215,6 +217,8 @@ Skills for code work, walked end to end by the [guide](./skills/productivity/gui
 
 - **[codebase-design](./skills/engineering/design/codebase-design/SKILL.md)**: Shared discipline and vocabulary for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface.
 - **[fence-walker](./skills/engineering/design/fence-walker/SKILL.md)**: Record a positioning decision the conversation has settled into the curated zone of `docs/architecture/baseline.md`, and write nothing when no decision lands. Loaded as a sidecar by the design and build skills.
+
+Cross-stage tools this stage keeps at hand: [grill-with-docs](./skills/engineering/discover/grill-with-docs/SKILL.md), physically in `discover/`, where most decisions about what a module is meant to be get made, plus [grilling](./skills/productivity/grilling/SKILL.md) and [research](./skills/productivity/research/SKILL.md) as above.
 
 #### Build
 

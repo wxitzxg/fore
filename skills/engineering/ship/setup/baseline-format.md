@@ -61,9 +61,9 @@ The pointer section names the sibling architecture documents and the consumer co
 <!-- pointers:start -->
 ## Pointers
 
-- Domain language: [glossary.md](./glossary.md)
-- Decisions: [adr/](./adr/)
-- Consumer contract: [../../../docs/agents/architecture.md](../../../docs/agents/architecture.md)
+- Domain language: [glossary.md](../../../../docs/architecture/glossary.md)
+- Decisions: [adr/](../../../../docs/architecture/adr/)
+- Consumer contract: [../../../../docs/agents/architecture.md](../../../../docs/agents/architecture.md)
 <!-- pointers:end -->
 ```
 
