@@ -2,7 +2,7 @@
 
 `guide` is the router over the skills in this repo. You describe the situation you are in (an idea you cannot start, a pile of incoming bug reports, a session that has run long), and it names the skill or the sequence of skills that fits, plus where the human decisions in that sequence sit.
 
-It recommends and stops. It does not grill, write a spec, open a file or fire the skill it just named; what you get back is the next thing to type, and you type it. It is also a hand-written map of the skills in this repo rather than a scan of what you have installed, so it will not route you over your own skills or another author's.
+It recommends and stops. It does not grill, write a spec, open a file or fire the skill it just named; what you get back is the next thing to type, and you type it. Its map walks the four stage buckets under `skills/engineering/`, discover to design to build to ship, and a skill that serves two stages is listed under each with a link back to its one physical home. It is a hand-written map of the skills in this repo rather than a scan of what you have installed, so it will not route you over your own skills or another author's.
 
 ## When to reach for it
 
@@ -28,12 +28,12 @@ The design and build routes also assume `docs/architecture/baseline.md`. [fence-
 
 The word the skill gives you to think with is **flow**: a path *through* the skills, not a single one. Naming your situation places you on a flow at a step, which is a different answer from "here is the skill that matches your keywords". Six kinds of route exist, and the skill itself carries them in full:
 
-- **The main flow**, idea to ship: grill, explicit close where you choose the branch, spec, tickets, implement (one ticket at a time, or the whole task graph in parallel with [implement-spec](./implement-spec.md)), review, then [retro](./retro.md), which feeds what the build taught back into the agent's environment. One branch sits inside it: the spec-and-tickets split, which only earns its cost on a multi-session build and starts only when you type `/to-spec` and `/to-tickets` yourself.
-- **On-ramps**, for a situation that generates work and then merges onto the main flow: incoming bug reports, something broken, or an effort too foggy and too large to hold in one session.
-- **Codebase health**, upkeep rather than feature work: [code-deepen](https://aihero.dev/skills-improve-codebase-architecture) surveys the code for deepening opportunities, and each one it finds re-enters the main flow as an idea.
+- **The main flow**, walking the four stage buckets under `skills/engineering/`, discover to design to build to ship: the interview that sharpens the idea (discover), the design vocabulary and baseline maintenance it drives (design), the build, either one ticket at a time or the whole task graph in parallel with [implement-spec](./implement-spec.md), then review and [retro](./retro.md), which feeds what the build taught back into the agent's environment. One branch sits inside it: the spec-and-tickets split, which only earns its cost on a multi-session build and starts only when you type `/to-spec` and `/to-tickets` yourself.
+- **On-ramps**, for a situation that generates work and then merges onto the main flow: incoming bug reports ([triage](./triage.md)), something broken ([bug-diagnosis](./build/bug-diagnosis.md)), or an effort too foggy and too large to hold in one session ([wayfinder](./wayfinder.md)).
+- **Codebase health**, upkeep rather than feature work: [code-deepen](./design/code-deepen.md) surveys the code for deepening opportunities, and each one it finds re-enters the main flow as an idea.
 - **An architecture baseline underneath**, the boundary document the design and build skills read: [fence-wright](./design/fence-wright.md) scans and refreshes it, [fence-walker](./fence-walker.md) records a settled positioning decision in its curated zone as a sidecar, and [mr-gate](./mr-gate.md) reads it as the gate. [setup](./setup.md) migrates the layout first and writes the contract.
-- **Standalones**, off every flow, reached for on their own terms: the questionnaire, the research run.
-- **A vocabulary layer underneath**, the two references the other skills pull in when the words rather than the process are the problem.
+- **Standalones**, off every flow, reached for on their own terms: the productivity cross-cutters, grilling, grill-me, research, the questionnaire, wait-what, teach, handoff, worktree, plus the writing reference for agent-facing documents.
+- **A vocabulary layer underneath**, the two references the other skills pull in when the words rather than the process are the problem; both are listed under the design stage, where their words do most of their work.
 
 ## The phase boundary
 
@@ -57,7 +57,7 @@ People keep asking for one in the README. This skill is that list: it is what it
 
 **It told me half the skills aren't installed.**
 
-A known bug, unfixed. Most of the skills the router routes you through set `disable-model-invocation: true`, which means the harness leaves them out of the skill list it injects into the agent's context. The agent reads that list as exhaustive and reports them missing. One reported session had it declare the whole spec-and-tickets flow absent and reroute to bare `/grilling` and `/tdd`. Twenty of the plugin's thirty-one skills carry the flag, so this is the common case rather than an edge. They are installed. Type the slash command anyway, or check `.claude-plugin/plugin.json`, which is the authority on what is present.
+A known bug, unfixed. Most of the skills the router routes you through set `disable-model-invocation: true`, which means the harness leaves them out of the skill list it injects into the agent's context. The agent reads that list as exhaustive and reports them missing. One reported session had it declare the whole spec-and-tickets flow absent and reroute to bare `/grilling` and `/tdd`. Twenty of the plugin's twenty-nine skills carry the flag, so this is the common case rather than an edge. They are installed. Type the slash command anyway, or check `.claude-plugin/plugin.json`, which is the authority on what is present.
 
 **It described a skill's behaviour, and the skill doesn't do that.**
 
@@ -77,7 +77,7 @@ That advice is often correct and rarely durable. Someone asked it how to make [i
 
 **It named a skill I don't have, or missed one I do.**
 
-Check the changelog for a rename before assuming it is gone. `writing-great-skills` became [writing-for-agents](../productivity/writing-for-agents.md) with no alias, `to-prd` became [to-spec](./to-spec.md), and `pathfinder` became [wayfinder](./wayfinder.md). Four skills were retired outright into the skills that absorbed them: `ubiquitous-language`, `design-an-interface`, `qa` and `request-refactor-plan`. The reverse case is the router's own lag, above.
+Check the changelog for a rename before assuming it is gone. `writing-great-skills` became [writing-for-agents](../productivity/writing-for-agents.md) with no alias, `to-prd` became [to-spec](./to-spec.md), and `pathfinder` became [wayfinder](./wayfinder.md). The 0.3.1 restructure renamed three for retrieval: `diagnosing-bugs` became [bug-diagnosis](./build/bug-diagnosis.md), `improve-codebase-architecture` became [code-deepen](./design/code-deepen.md), and `fencewright` became [fence-wright](./design/fence-wright.md). Four skills were retired outright into the skills that absorbed them: `ubiquitous-language`, `design-an-interface`, `qa` and `request-refactor-plan`, and 0.3.1 removed `prototype` outright with no replacement. The reverse case is the router's own lag, above.
 
 ## It's working if
 
