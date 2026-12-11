@@ -43,7 +43,7 @@ A missing description, a failing pipeline, and a formatting failure are findings
 
 ## 4. Load context
 
-When `docs/architecture/baseline.md` is missing from the worktree, **refuse the review**: stop before dispatching the axes, read no legacy path, and name the baseline as the missing gate. Point at `/setup` when legacy documents (`GLOSSARY.md`, `CONTEXT.md`, `docs/adr/`, `.agents/adr/`, `docs/decisions/`) exist, and at `/fencewright` on a fresh repo. A missing baseline is not an `Approve`, a `Request changes`, or a `Blocked by preflight`; it is a refusal to review.
+When `docs/architecture/baseline.md` is missing from the worktree, **refuse the review**: stop before dispatching the axes, read no legacy path, and name the baseline as the missing gate. Point at `/setup` when legacy documents (`GLOSSARY.md`, `CONTEXT.md`, `docs/adr/`, `.agents/adr/`, `docs/decisions/`) exist, and at `/fence-wright` on a fresh repo. A missing baseline is not an `Approve`, a `Request changes`, or a `Blocked by preflight`; it is a refusal to review.
 
 Read `docs/agents/architecture.md` first. It is the single source for the layout and the read order, including the multi-context glossary map. Then read the sources it names: the baseline (curated zone first, then derived), the glossary or the glossary the map names, the ADRs, and the conventions. Parse the baseline against `docs/agents/baseline-format.md`, the schema the contract names, and do not invent a second schema. Do not fall back to a legacy path.
 

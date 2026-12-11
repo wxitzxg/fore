@@ -69,12 +69,12 @@ Not feature work, just upkeep.
 
 Every design and build skill reads one boundary document, `docs/architecture/baseline.md`. Two skills maintain it, and they split the file by who owns each zone:
 
-- **`/fencewright`** is the **run-once or periodic maintenance** skill. Run it once after `/setup`, then again when modules or dependencies change. It scans the repo for modules, dependency edges, and entry points, replaces the machine-derived zone, reports drift, and drafts curated entries for you to confirm. A rescan never overwrites a curated entry.
+- **`/fence-wright`** is the **run-once or periodic maintenance** skill. Run it once after `/setup`, then again when modules or dependencies change. It scans the repo for modules, dependency edges, and entry points, replaces the machine-derived zone, reports drift, and drafts curated entries for you to confirm. A rescan never overwrites a curated entry.
 - **`/fence-walker`** is a **model-invoked sidecar** loaded by `/grill-with-docs`, `/implement`, and `/implement-spec`. When the conversation settles a decision about what a module is meant to be, it writes that field into the curated zone; when no decision lands, it writes nothing. It never touches the derived zone.
 
 How they sit against the rest:
 
-- **`/setup`** runs before either. It migrates legacy architecture documents into `docs/architecture/` and writes `docs/agents/architecture.md`, the consumer contract. `/fencewright` refuses while an unmigrated legacy layout still exists.
+- **`/setup`** runs before either. It migrates legacy architecture documents into `docs/architecture/` and writes `docs/agents/architecture.md`, the consumer contract. `/fence-wright` refuses while an unmigrated legacy layout still exists.
 - **`/mr-gate`** consumes the baseline and refuses to review without it. It reads the curated zone first, then the derived zone, and cites entries in its decision. It never writes the baseline.
 - **`/domain-modeling`** writes the sibling documents, the glossary and the ADRs. `fence-walker` writes the baseline's curated zone, not those files.
 - **`/grilling`** needs the baseline only once a session declares a module boundary. A pure planning or decision session is exempt.
@@ -119,4 +119,4 @@ Off the main flow entirely.
 
 **`/setup`**: run before your first engineering flow to configure the issue tracker, triage labels, and doc layout the other skills assume. Custom issue trackers also work.
 
-Then run **`/fencewright`** once to write `docs/architecture/baseline.md`. Every design and build skill below refuses to start without it, and `/fencewright` refuses first if `/setup` has not migrated a legacy architecture layout.
+Then run **`/fence-wright`** once to write `docs/architecture/baseline.md`. Every design and build skill below refuses to start without it, and `/fence-wright` refuses first if `/setup` has not migrated a legacy architecture layout.

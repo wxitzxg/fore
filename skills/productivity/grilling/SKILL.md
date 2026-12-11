@@ -23,7 +23,7 @@ Finding _facts_ is your job, never the user's. When a question needs a fact from
 
 **Hold the scope boundary.** Before the first question, settle the session's scope on two axes.
 
-The **horizontal** axis is the one module or slice the design tree may grow inside. Name it before the first question. A planning or decision session that names no module boundary says so and is exempt from the architecture baseline. The moment the session declares one, the baseline is required. Read `docs/agents/architecture.md` for the baseline's path, read order, and gate, then the module's curated entry, its allowed dependencies and entry points, and the global red lines. There is no verbal fallback: when the baseline is missing, stop and point at `/setup` for legacy documents or `/fencewright` on a fresh repo.
+The **horizontal** axis is the one module or slice the design tree may grow inside. Name it before the first question. A planning or decision session that names no module boundary says so and is exempt from the architecture baseline. The moment the session declares one, the baseline is required. Read `docs/agents/architecture.md` for the baseline's path, read order, and gate, then the module's curated entry, its allowed dependencies and entry points, and the global red lines. There is no verbal fallback: when the baseline is missing, stop and point at `/setup` for legacy documents or `/fence-wright` on a fresh repo.
 
 When a frontier question crosses that boundary, sort it before asking:
 

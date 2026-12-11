@@ -28,7 +28,7 @@ The mode follows the target branch: a `release/*` target takes guard mode unless
 
 A local clone with a working `origin`, and the host CLI (`glab` for GitLab, `gh` for GitHub). The review mode fetches the source branch, detaches a worktree at the head SHA, and keeps your main checkout untouched. Guard mode needs no worktree; it needs the repo's `tools/release-merge` in the checkout.
 
-The skill requires `docs/architecture/baseline.md`, and it refuses to run without it: it points at `/setup` when legacy documents exist, and at `/fencewright` on a fresh repo. The project conventions (`CONVENTIONS.md`, `CODING_STANDARDS.md`, or `CONTRIBUTING.md`) sharpen the review when they exist, but the baseline is the hard gate. Guard mode reads none of these: its rules come from the tool.
+The skill requires `docs/architecture/baseline.md`, and it refuses to run without it: it points at `/setup` when legacy documents exist, and at `/fence-wright` on a fresh repo. The project conventions (`CONVENTIONS.md`, `CODING_STANDARDS.md`, or `CONTRIBUTING.md`) sharpen the review when they exist, but the baseline is the hard gate. Guard mode reads none of these: its rules come from the tool.
 
 ## The four axes
 
@@ -61,7 +61,7 @@ The review draws a hard line between a finding and a verified finding. Every can
 
 **What if the repo has no architecture baseline?**
 
-The skill refuses to review. The baseline is the gate, so without `docs/architecture/baseline.md` there is no reference for module positioning and no trustworthy decision. The run is reported as `Refused`, a fourth outcome, not as an `Approve`, a `Request changes`, or a `Blocked by preflight`. The refusal names the next command: `/setup` when legacy documents (`GLOSSARY.md`, `CONTEXT.md`, `docs/adr/`, `.agents/adr/`, `docs/decisions/`) exist, or `/fencewright` on a fresh repo. The skill reads the new layout only and never falls back to a legacy path. Once the baseline exists, a module with no curated entry is still reviewed from its code and public interface, and its conclusions are labelled `inferred`; a stale baseline entry about pre-existing code is a reported gap, not a blocker.
+The skill refuses to review. The baseline is the gate, so without `docs/architecture/baseline.md` there is no reference for module positioning and no trustworthy decision. The run is reported as `Refused`, a fourth outcome, not as an `Approve`, a `Request changes`, or a `Blocked by preflight`. The refusal names the next command: `/setup` when legacy documents (`GLOSSARY.md`, `CONTEXT.md`, `docs/adr/`, `.agents/adr/`, `docs/decisions/`) exist, or `/fence-wright` on a fresh repo. The skill reads the new layout only and never falls back to a legacy path. Once the baseline exists, a module with no curated entry is still reviewed from its code and public interface, and its conclusions are labelled `inferred`; a stale baseline entry about pre-existing code is a reported gap, not a blocker.
 
 **Why does guard mode merge without asking me again?**
 
@@ -82,7 +82,7 @@ No. It drafts the summary note and the follow-up issues first, and publishes onl
 ## It's working if
 
 - A stale diff stops at preflight, before any axis agent runs, and the report names the merge command that fixes it.
-- A missing `docs/architecture/baseline.md` returns `Refused` before any axis runs, and names `/setup` or `/fencewright` according to whether legacy documents exist.
+- A missing `docs/architecture/baseline.md` returns `Refused` before any axis runs, and names `/setup` or `/fence-wright` according to whether legacy documents exist.
 - The report opens with `Refused` when the baseline is missing, and otherwise with `Request changes`, `Approve`, or `Blocked by preflight`, never with a list of findings.
 - Every blocking finding cites a curated baseline entry, an ADR line, or a concrete failure path, and carries a verifier verdict.
 - A module with no curated entry is reviewed from its code and interface and labelled `inferred`, never given a fabricated entry.
