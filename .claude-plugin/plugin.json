@@ -22,7 +22,7 @@
   ],
   "skills": [
     "./skills/engineering/guide",
-    "./skills/engineering/diagnosing-bugs",
+    "./skills/engineering/build/bug-diagnosis",
     "./skills/engineering/grill-with-docs",
     "./skills/engineering/triage",
     "./skills/engineering/improve-codebase-architecture",

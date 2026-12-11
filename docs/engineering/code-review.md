@@ -15,7 +15,7 @@ Type `/code-review`, or the agent reaches for it automatically when you ask to r
 | Nothing is written yet and you want it written test-first | [tdd](./tdd.md) |
 | A whole spec needs building, review included | [implement](./implement.md), which calls this skill itself |
 | The whole codebase has drifted, not one diff | [improve-codebase-architecture](./improve-codebase-architecture.md) |
-| Something is broken and you do not know why | [diagnosing-bugs](./diagnosing-bugs.md) |
+| Something is broken and you do not know why | [bug-diagnosis](./build/bug-diagnosis.md) |
 
 You must supply the fixed point. If you do not, the skill asks for one rather than guessing; it then checks the ref resolves and the diff is non-empty before spawning anything, so a typo'd branch name fails in front of you instead of inside two sub-agents.
 

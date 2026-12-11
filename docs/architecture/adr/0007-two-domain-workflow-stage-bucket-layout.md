@@ -16,4 +16,4 @@ We restructure the bucket tree along two axes: **domain** (writing code vs. not)
 
 - A skill's physical location answers "which domain and stage"; its index entries (bucket README, top-level README, `guide`) answer "when do I reach for it". One physical location per skill, always.
 - Promoted-set rules from the plugin ADR (0002) still apply, now read as: promoted = engineering domain + general bucket; everything else stays out of `plugin.json`.
-- Renames (`diagnosing-bugs` → `bug-diagnosis`, `improve-codebase-architecture` → `code-deepen`) put the maintainer's first retrieval keyword first; no global naming convention was adopted, and upstream names diverge by exactly these two.
+- Renames (to `bug-diagnosis`, and `improve-codebase-architecture` → `code-deepen`) put the maintainer's first retrieval keyword first; no global naming convention was adopted, and upstream names diverge by exactly these two.
