@@ -1,6 +1,6 @@
 ## What it does
 
-`improve-codebase-architecture` surveys a codebase for **deepening opportunities**: places where a shallow module (an interface nearly as complex as the thing it hides) could become a deep one. It writes them up as a self-contained HTML report, and then grills you through whichever one you pick.
+`code-deepen` surveys a codebase for **deepening opportunities**: places where a shallow module (an interface nearly as complex as the thing it hides) could become a deep one. It writes them up as a self-contained HTML report, and then grills you through whichever one you pick.
 
 It never changes the code. The whole run produces one HTML file in your OS temp directory and a conversation; the refactor itself happens later, in a separate session, through the normal build flow. That is what makes it a survey rather than a refactoring tool, and it is why the skill is worth running on a codebase you are not ready to touch yet.
 
@@ -8,7 +8,7 @@ Two filters keep the report from becoming generic cleanup advice. Every candidat
 
 ## When to reach for it
 
-You invoke this by typing `/improve-codebase-architecture`; the agent will not reach for it on its own.
+You invoke this by typing `/code-deepen`; the agent will not reach for it on its own.
 
 It sits outside the build loop: it is not a step in the main loop but something you run periodically to queue up more work to improve the codebase. The four situations it gets used in:
 
@@ -21,9 +21,9 @@ It sits outside the build loop: it is not a step in the main loop but something 
 
 Where it is confusable with siblings:
 
-- For designing one module you have already chosen, use [codebase-design](./codebase-design.md): that is the bench, this is the survey that finds what to put on it.
-- For a whole effort too big to hold in one session, use [wayfinder](./wayfinder.md).
-- For "this specific thing is broken," use [diagnosing-bugs](./diagnosing-bugs.md). It hands back here when the real finding is that there is no good seam to lock the bug down.
+- For designing one module you have already chosen, use [codebase-design](../codebase-design.md): that is the bench, this is the survey that finds what to put on it.
+- For a whole effort too big to hold in one session, use [wayfinder](../wayfinder.md).
+- For "this specific thing is broken," use [bug-diagnosis](../build/bug-diagnosis.md). It hands back here when the real finding is that there is no good seam to lock the bug down.
 
 ## Prerequisites
 
@@ -47,7 +47,7 @@ The report ends with a **Top recommendation** (the one it would tackle first), a
 
 ## What happens after you pick one
 
-Picking a candidate starts a [grilling](../productivity/grilling.md) session over it: constraints, what sits behind the seam, which tests survive, what the deepened interface should look like. The output of that session is a decision, not a diff. From there the normal flow applies: take the decision into [to-spec](./to-spec.md), then [to-tickets](./to-tickets.md), then [implement](./implement.md).
+Picking a candidate starts a [grilling](../../productivity/grilling.md) session over it: constraints, what sits behind the seam, which tests survive, what the deepened interface should look like. The output of that session is a decision, not a diff. From there the normal flow applies: take the decision into [to-spec](../to-spec.md), then [to-tickets](../to-tickets.md), then [implement](../implement.md).
 
 ## Common questions
 
@@ -69,7 +69,7 @@ With the next thing you are building in mind. Where a big build is coming up, po
 
 **Does it work on a large legacy codebase?**
 
-Partly. It is strong on big existing codebases lacking consistent structure, and it is the recommended upkeep mechanism after any one-time structural setup. The honest counterweight: users with genuinely out-of-control projects report it "helped a little but still doesn't seem to cut it," and one developer with an eight-year legacy codebase reported the model going in circles where the same skill produces a clean graph on a tidy repo. There is no dedicated `/refactor` skill for that case yet. If the codebase has no shared vocabulary at all, [grill-with-docs](./grill-with-docs.md) to establish one first tends to make this skill's output much better.
+Partly. It is strong on big existing codebases lacking consistent structure, and it is the recommended upkeep mechanism after any one-time structural setup. The honest counterweight: users with genuinely out-of-control projects report it "helped a little but still doesn't seem to cut it," and one developer with an eight-year legacy codebase reported the model going in circles where the same skill produces a clean graph on a tidy repo. There is no dedicated `/refactor` skill for that case yet. If the codebase has no shared vocabulary at all, [grill-with-docs](../grill-with-docs.md) to establish one first tends to make this skill's output much better.
 
 **How is this different from `/codebase-design`?**
 
@@ -98,4 +98,4 @@ There is no good answer shipped with the skill. The recurring request is for a `
 
 ## Where it fits
 
-`improve-codebase-architecture` is **periodic maintenance**: run it every few days, outside any chain, to queue up work rather than to do it. Its neighbours are [codebase-design](./codebase-design.md), which owns the depth-and-seam vocabulary every candidate is written in, [grilling](../productivity/grilling.md), which walks the decision tree once you have chosen a candidate, and [domain-modeling](./domain-modeling.md), which keeps `docs/architecture/glossary.md` and the ADRs current as the decision settles. What it produces is an idea, which re-enters the main build flow at [grill-with-docs](./grill-with-docs.md) or [to-spec](./to-spec.md). Its counterpart at the end of the main flow is [retro](./retro.md): this skill improves the code the agent works in, `retro` improves the environment around it (checks, standards, steering files) after a build. For which skill fits a situation, [guide](./guide.md) is the router over the whole set.
+`code-deepen` is **periodic maintenance**: run it every few days, outside any chain, to queue up work rather than to do it. Its neighbours are [codebase-design](../codebase-design.md), which owns the depth-and-seam vocabulary every candidate is written in, [grilling](../../productivity/grilling.md), which walks the decision tree once you have chosen a candidate, and [domain-modeling](../domain-modeling.md), which keeps `docs/architecture/glossary.md` and the ADRs current as the decision settles. What it produces is an idea, which re-enters the main build flow at [grill-with-docs](../grill-with-docs.md) or [to-spec](../to-spec.md). Its counterpart at the end of the main flow is [retro](../retro.md): this skill improves the code the agent works in, `retro` improves the environment around it (checks, standards, steering files) after a build. For which skill fits a situation, [guide](../guide.md) is the router over the whole set.

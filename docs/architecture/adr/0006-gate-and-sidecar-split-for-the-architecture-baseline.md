@@ -6,7 +6,7 @@ The baseline feeds `grilling`, `implement`, `implement-spec`, and `mr-gate`. If 
 
 - No silent automatic update. No scan, diff, merge request, or inference writes the curated zone on its own. An agent may propose a curated draft or record a decision the user has already made; it does not decide a boundary.
 - Work is split four ways:
-  - `fencewright` (user-invoked) scans and refreshes the derived zone, drafts curated entries, and refuses to run while an unmigrated legacy layout exists.
+  - `fence-wright` (user-invoked) scans and refreshes the derived zone, drafts curated entries, and refuses to run while an unmigrated legacy layout exists.
   - `fence-walker` (model-invoked sidecar) is loaded by `grill-with-docs`, `implement`, and `implement-spec`. It writes one curated field at the moment a design decision settles, with no extra confirmation ritual, and writes nothing when no decision lands.
   - `setup` performs the one-time layout migration and the pointer rewrite.
   - `mr-gate` reads curated first, then derived, and blocks a merge request that redefines a module's responsibility, entry point, allowed dependency, seam contract, or red line while the baseline carries no matching change. A baseline that is stale about pre-existing code is reported as a gap, not a blocking finding. A module with no curated entry is reviewed as `inferred`.
@@ -23,4 +23,4 @@ The baseline feeds `grilling`, `implement`, `implement-spec`, and `mr-gate`. If 
 
 ## Trade-off
 
-The baseline is only as current as the last explicit scan and the last settled decision. It can lag code until someone runs `/fencewright`, and a decision made in a session that did not load the sidecar is lost until it is restated. The merge gate must distinguish a stale baseline (a gap) from a redefinition without a diff (blocking), a judgement the rubric has to spell out. In return, the baseline never silently follows the code, a review has a stable document to cite, and the merge that changes a boundary is the same merge that changes the baseline, so a reviewer can reject one without the other.
+The baseline is only as current as the last explicit scan and the last settled decision. It can lag code until someone runs `/fence-wright`, and a decision made in a session that did not load the sidecar is lost until it is restated. The merge gate must distinguish a stale baseline (a gap) from a redefinition without a diff (blocking), a judgement the rubric has to spell out. In return, the baseline never silently follows the code, a review has a stable document to cite, and the merge that changes a boundary is the same merge that changes the baseline, so a reviewer can reject one without the other.

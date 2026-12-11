@@ -1,6 +1,6 @@
 # Baseline format
 
-`docs/architecture/baseline.md` is the file `/fencewright` writes. This reference is the schema every consumer parses against. `fencewright` owns it; no other skill changes the markers, the table headers, or the curated field labels.
+`docs/architecture/baseline.md` is the file `/fence-wright` writes. This reference is the schema every consumer parses against. `fence-wright` owns it; no other skill changes the markers, the table headers, or the curated field labels.
 
 ## Zones
 
@@ -8,8 +8,8 @@ The file has two zones, each wrapped in HTML comment markers that sit on their o
 
 | Zone | Markers | Owner |
 | --- | --- | --- |
-| Derived | `<!-- derived:start -->` and `<!-- derived:end -->` | the `fencewright` scan |
-| Curated | `<!-- curated:start -->` and `<!-- curated:end -->` | people, through `fencewright` drafts and `fence-walker` decisions |
+| Derived | `<!-- derived:start -->` and `<!-- derived:end -->` | the `fence-wright` scan |
+| Curated | `<!-- curated:start -->` and `<!-- curated:end -->` | people, through `fence-wright` drafts and `fence-walker` decisions |
 
 Rules:
 
@@ -23,7 +23,7 @@ Rules:
 Curated comes first because every consumer reads it first. Derived comes second, as the current machine-scanned shape. The maintenance header and the pointers sit above both zones. The first line is the format marker; bump its number only for an incompatible schema change.
 
 ```markdown
-<!-- fencewright:format 1 -->
+<!-- fence-wright:format 1 -->
 # Architecture baseline
 
 <!-- maintenance:start -->
@@ -49,7 +49,7 @@ Fixed prose. Write it once, and keep it when the derived zone is refreshed.
 
 ```markdown
 <!-- maintenance:start -->
-**Maintenance.** The derived zone is machine-written by `/fencewright`; never edit it by hand. The curated zone is human-confirmed: `/fencewright` drafts entries for confirmation, and `/fence-walker` records a design decision once it has settled. Read curated first, then derived. A rescan refreshes only the derived zone and reports drift.
+**Maintenance.** The derived zone is machine-written by `/fence-wright`; never edit it by hand. The curated zone is human-confirmed: `/fence-wright` drafts entries for confirmation, and `/fence-walker` records a design decision once it has settled. Read curated first, then derived. A rescan refreshes only the derived zone and reports drift.
 <!-- maintenance:end -->
 ```
 
@@ -111,7 +111,7 @@ Three tables, in this order: modules, module dependency edges, external entry po
 <!-- derived:start -->
 ## Derived
 
-_Scanned by `/fencewright` on 2026-12-03T10:00:00Z from the repository root. Machine-written; edit the curated zone instead._
+_Scanned by `/fence-wright` on 2026-12-03T10:00:00Z from the repository root. Machine-written; edit the curated zone instead._
 
 ### Modules
 
@@ -160,7 +160,7 @@ Evidence-cell changes, the provenance timestamp, and row order are not drift. A 
 
 On a fresh repo, create `docs/architecture/` and the baseline skeleton defined above, then fill it through the scan and confirmation steps. Do not create `glossary.md` or `adr/`; `domain-modeling` creates those lazily.
 
-When the legacy layout exists and `docs/architecture/` does not, do not write `docs/architecture/baseline.md`. `/fencewright` refuses and points at `/setup`.
+When the legacy layout exists and `docs/architecture/` does not, do not write `docs/architecture/baseline.md`. `/fence-wright` refuses and points at `/setup`.
 
 ## Consumers
 

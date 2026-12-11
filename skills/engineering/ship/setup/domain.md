@@ -8,7 +8,7 @@ Read [architecture.md](./architecture.md) first. It states the architecture layo
 
 For domain work, use the glossary for vocabulary, whether the single root glossary or the per-context glossary the map names. Read the ADRs that touch the area you are about to change.
 
-If a referenced file does not exist, **proceed silently**. Don't flag its absence; don't suggest creating it upfront. The `/domain-modeling` skill (reached via `/grill-with-docs` and `/improve-codebase-architecture`) creates the glossary and ADRs lazily when terms or decisions actually get resolved.
+If a referenced file does not exist, **proceed silently**. Don't flag its absence; don't suggest creating it upfront. The `/domain-modeling` skill (reached via `/grill-with-docs` and `/code-deepen`) creates the glossary and ADRs lazily when terms or decisions actually get resolved.
 
 ## Use the glossary's vocabulary
 

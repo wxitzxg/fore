@@ -49,7 +49,7 @@ A starting situation that generates work, then merges onto the main flow.
 
   Triage is only for issues **you didn't create**: bug reports, incoming feature requests, anything that arrives raw. Tickets that `/to-tickets` produced are already agent-ready, so **don't triage them**.
 
-- **Something's broken** → **`/diagnosing-bugs`**. For the hard ones: the bug that resists a first glance, the intermittent flake, the regression that crept in between two known-good states. It refuses to theorise until it has a **tight feedback loop** (one command that already goes red on *this* bug), then fixes with a regression test. Once the fix is in, run **`/retro`** in the same session to ask what would have prevented the bug; where the real finding is that there's no good seam to lock it down, that's a job for **`/improve-codebase-architecture`**.
+- **Something's broken** → **`/bug-diagnosis`**. For the hard ones: the bug that resists a first glance, the intermittent flake, the regression that crept in between two known-good states. It refuses to theorise until it has a **tight feedback loop** (one command that already goes red on *this* bug), then fixes with a regression test. Once the fix is in, run **`/retro`** in the same session to ask what would have prevented the bug; where the real finding is that there's no good seam to lock it down, that's a job for **`/code-deepen`**.
 
 - **A huge, foggy effort: a greenfield project or a huge feature build, too big for one session** → **`/wayfinder`**, the most cognitively demanding flow here. When the way from here to the destination isn't visible yet, it charts a **shared map** of **decision tickets** on the issue tracker and resolves them one at a time, producing **decisions, not deliverables**, until the fog is pushed back and the way is clear. Where **`/grill-with-docs`** sharpens an idea you can hold in one session, wayfinder is for the idea you can't, and it's slower and denser, so save it for exactly that, never a well-scoped feature.
 
@@ -59,18 +59,18 @@ A starting situation that generates work, then merges onto the main flow.
 
 Not feature work, just upkeep.
 
-- **`/improve-codebase-architecture`** runs whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**; picking one _generates an idea_ you can take into the main flow at `/grill-with-docs`. It's the survey that finds the candidates; **`/codebase-design`** (below) is the bench you design the chosen one on.
+- **`/code-deepen`** runs whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**; picking one _generates an idea_ you can take into the main flow at `/grill-with-docs`. It's the survey that finds the candidates; **`/codebase-design`** (below) is the bench you design the chosen one on.
 
 ## Architecture baseline
 
 Every design and build skill reads one boundary document, `docs/architecture/baseline.md`. Two skills maintain it, and they split the file by who owns each zone:
 
-- **`/fencewright`** is the **run-once or periodic maintenance** skill. Run it once after `/setup`, then again when modules or dependencies change. It scans the repo for modules, dependency edges, and entry points, replaces the machine-derived zone, reports drift, and drafts curated entries for you to confirm. A rescan never overwrites a curated entry.
+- **`/fence-wright`** is the **run-once or periodic maintenance** skill. Run it once after `/setup`, then again when modules or dependencies change. It scans the repo for modules, dependency edges, and entry points, replaces the machine-derived zone, reports drift, and drafts curated entries for you to confirm. A rescan never overwrites a curated entry.
 - **`/fence-walker`** is a **model-invoked sidecar** loaded by `/grill-with-docs`, `/implement`, and `/implement-spec`. When the conversation settles a decision about what a module is meant to be, it writes that field into the curated zone; when no decision lands, it writes nothing. It never touches the derived zone.
 
 How they sit against the rest:
 
-- **`/setup`** runs before either. It migrates legacy architecture documents into `docs/architecture/` and writes `docs/agents/architecture.md`, the consumer contract. `/fencewright` refuses while an unmigrated legacy layout still exists.
+- **`/setup`** runs before either. It migrates legacy architecture documents into `docs/architecture/` and writes `docs/agents/architecture.md`, the consumer contract. `/fence-wright` refuses while an unmigrated legacy layout still exists.
 - **`/mr-gate`** consumes the baseline and refuses to review without it. It reads the curated zone first, then the derived zone, and cites entries in its decision. It never writes the baseline.
 - **`/domain-modeling`** writes the sibling documents, the glossary and the ADRs. `fence-walker` writes the baseline's curated zone, not those files.
 - **`/grilling`** needs the baseline only once a session declares a module boundary. A pure planning or decision session is exempt.
@@ -81,7 +81,7 @@ How they sit against the rest:
 Two model-invoked references that run *beneath* the other skills, each the single source of truth for its vocabulary. Reach for them directly when the **words**, not the process, are the problem; or let the skills above pull them in.
 
 - **`/domain-modeling`**: sharpen the project's *domain* language: challenge a fuzzy term, resolve an overloaded word ("account" doing three jobs), record a hard-to-reverse decision as an ADR. It's the active discipline `/grill-with-docs` drives to keep `docs/architecture/glossary.md` a clean glossary.
-- **`/codebase-design`** is the deep-module vocabulary (module, interface, depth, seam, adapter, leverage, locality) for designing a module's *shape*: a lot of behaviour behind a small interface at a clean seam. `/tdd` and `/improve-codebase-architecture` both speak it.
+- **`/codebase-design`** is the deep-module vocabulary (module, interface, depth, seam, adapter, leverage, locality) for designing a module's *shape*: a lot of behaviour behind a small interface at a clean seam. `/tdd` and `/code-deepen` both speak it.
 
 ## Phase boundaries
 
@@ -100,7 +100,7 @@ Read [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md) for the ordered tree: the five q
 Off the main flow entirely.
 
 - **`/grill-me`**: the same relentless interview as `/grill-with-docs`, but **stateless**: it saves nothing locally and builds no `docs/architecture/glossary.md`. Reach for it when you are **not working in a working directory** (sharpening a plan, a design, a piece of writing, anything with no repo under it). If you are in a working directory, use `/grill-with-docs` instead: it runs the same interview and leaves a paper trail, so it is strictly the better one.
-- **`/grilling`** is the interview primitive itself: one question at a time, the frontier, facts are the agent's job and decisions are yours. `/grill-me` and `/grill-with-docs` are the two named ways in, and `/triage`, `/wayfinder` and `/improve-codebase-architecture` all run it internally. Reach for it directly only when you want the interview with no wrapper around it. A pure planning session needs no baseline; the moment the session declares a module boundary, it needs `docs/architecture/baseline.md` and stops without one.
+- **`/grilling`** is the interview primitive itself: one question at a time, the frontier, facts are the agent's job and decisions are yours. `/grill-me` and `/grill-with-docs` are the two named ways in, and `/triage`, `/wayfinder` and `/code-deepen` all run it internally. Reach for it directly only when you want the interview with no wrapper around it. A pure planning session needs no baseline; the moment the session declares a module boundary, it needs `docs/architecture/baseline.md` and stops without one.
 - **`/research`**: delegate reading legwork to a **background agent**: it investigates a question against **primary sources**, then leaves a cited Markdown file in the repo. Keep working while it reads. The file it produces is something to take *into* the main flow at `/grill-with-docs`, since research feeds the thinking rather than replacing it.
 - **`/to-questionnaire`** comes in when the thing blocking you isn't in your head or the codebase but in **someone else's**, and it writes them a questionnaire to fill in. It's the inverse of `/grill-me`: instead of interviewing you about the subject, it interviews you about the **send** (who it's going to, what you need back) and aims the questions at the gap. What comes back is material for `/grill-with-docs` or `/to-spec`.
 - **`/wizard`** is for the steps only a **human** can take: provisioning infrastructure, setting up credentials or CI secrets, clicking through an unfamiliar third-party dashboard, running a one-off migration or cutover. It generates an interactive bash script that opens each URL, captures each value, and writes it into `.env` and GitHub secrets, so the procedure stops being something you re-explain to an agent every time. Model-invoked, so the agent reaches for it the moment it hits a wall only you can pass. If the agent could just do it itself, it should; this is for where a human is genuinely in the loop.
@@ -114,4 +114,4 @@ Off the main flow entirely.
 
 **`/setup`**: run before your first engineering flow to configure the issue tracker, triage labels, and doc layout the other skills assume. Custom issue trackers also work.
 
-Then run **`/fencewright`** once to write `docs/architecture/baseline.md`. Every design and build skill below refuses to start without it, and `/fencewright` refuses first if `/setup` has not migrated a legacy architecture layout.
+Then run **`/fence-wright`** once to write `docs/architecture/baseline.md`. Every design and build skill below refuses to start without it, and `/fence-wright` refuses first if `/setup` has not migrated a legacy architecture layout.

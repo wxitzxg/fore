@@ -43,7 +43,7 @@ One note per merge request. The decision opens the note, and the findings are gr
 
 ### Baseline gaps
 
-- `<baseline path:line>`: <the stale pre-existing fact, and what the code actually does>. Not blocking; refresh with `/fencewright`.
+- `<baseline path:line>`: <the stale pre-existing fact, and what the code actually does>. Not blocking; refresh with `/fence-wright`.
 
 ### Fix plan
 
@@ -72,7 +72,7 @@ For a refused review, no axis ran and there is no decision. The body is one shor
 ```markdown
 ## MR gate: Refused
 
-`docs/architecture/baseline.md` is missing, so the architecture gate cannot run. <Legacy documents exist: run `/setup` to migrate them, then `/fencewright` to refresh. | No architecture layout exists: run `/fencewright` to create it.>
+`docs/architecture/baseline.md` is missing, so the architecture gate cannot run. <Legacy documents exist: run `/setup` to migrate them, then `/fence-wright` to refresh. | No architecture layout exists: run `/fence-wright` to create it.>
 
 - Then: rerun `/mr-gate`.
 ```

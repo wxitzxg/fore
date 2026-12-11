@@ -10,7 +10,7 @@ Throwaway is a constraint on how the code is *written*, not a promise to destroy
 
 Type `/prototype`, or the agent reaches for it automatically when a task fits.
 
-Reach for it the moment you hit a question you can't settle by talking: a state machine whose edge cases you can't hold in your head, a screen you can't picture until you see three versions side by side. Grilling sessions balloon on exactly these questions: the agent rephrases, you guess, and the scope grows to fill the uncertainty. Stop grilling, build the throwaway version, look at it, then answer in one line. If instead something already built is misbehaving and you want to know why, use [diagnosing-bugs](./diagnosing-bugs.md); prototyping explores what to build, not why the built thing is broken.
+Reach for it the moment you hit a question you can't settle by talking: a state machine whose edge cases you can't hold in your head, a screen you can't picture until you see three versions side by side. Grilling sessions balloon on exactly these questions: the agent rephrases, you guess, and the scope grows to fill the uncertainty. Stop grilling, build the throwaway version, look at it, then answer in one line. If instead something already built is misbehaving and you want to know why, use [bug-diagnosis](./build/bug-diagnosis.md); prototyping explores what to build, not why the built thing is broken.
 
 You will also arrive here without choosing to. [wayfinder](./wayfinder.md) files `prototype` decision tickets on its map, and working one is this skill.
 

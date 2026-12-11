@@ -22,7 +22,7 @@ Typing `/grilling` directly gets you the plain interview and nothing else. Where
 
 ## Prerequisites
 
-A planning or decision session needs nothing. A session that names a module boundary needs `docs/architecture/baseline.md`, read through the consumer contract at `docs/agents/architecture.md`. Without it, the skill stops rather than accepting a verbal boundary: run `/setup` to migrate legacy architecture documents, or `/fencewright` on a fresh repo.
+A planning or decision session needs nothing. A session that names a module boundary needs `docs/architecture/baseline.md`, read through the consumer contract at `docs/agents/architecture.md`. Without it, the skill stops rather than accepting a verbal boundary: run `/setup` to migrate legacy architecture documents, or `/fence-wright` on a fresh repo.
 
 ## The frontier, one question at a time, and who decides
 
@@ -78,7 +78,7 @@ The question was over the module boundary: it would change or extend a module th
 That is a vertical breach. Those are management decisions, settled inputs to a design session, and the skill is meant to treat them that way. An unresolved one becomes a pending precondition with an explicit assumption, not a question and not an issue. Steering it in plain language works: "that is a management decision, assume it and move on."
 
 **I only wanted to talk through an idea, and it refused because there was no architecture baseline.**
-The gate only applies once the session declares a module boundary. A pure planning or decision session has no boundary to test against and is exempt. If you do want the session to own a module, the baseline is required: run `/setup` for legacy architecture documents or `/fencewright` on a fresh repo.
+The gate only applies once the session declares a module boundary. A pure planning or decision session has no boundary to test against and is exempt. If you do want the session to own a module, the baseline is required: run `/setup` for legacy architecture documents or `/fence-wright` on a fresh repo.
 
 **Where did the batch style go?**
 This skill once asked a whole **round** of the frontier at once, and shipped briefly as a separate `batch-grill-me` skill before being folded into `grilling`. That batch default has since been dropped in favour of one question at a time, so everything built on the primitive (`grill-me`, `grill-with-docs`, `triage`, `wayfinder`) got the one-at-a-time rhythm at once. There is no `batch-grill-me` to install.
@@ -114,4 +114,4 @@ A real and unfixed rough edge, reported across harnesses and models: a skill tha
 
 ## Where it fits
 
-`grilling` is a **primitive**, not a step you schedule: the single source of truth for the interview technique, kept in one place so every skill that needs an interview reaches for it instead of inventing one. [grill-me](./grill-me.md) and [grill-with-docs](../engineering/grill-with-docs.md) are its two user-invoked front doors, and `grill-with-docs` is where the main build chain begins, ahead of [to-spec](../engineering/to-spec.md). [wayfinder](../engineering/wayfinder.md) runs it to resolve decision tickets, [triage](../engineering/triage.md) to grill a vague report into a workable one, and [improve-codebase-architecture](../engineering/improve-codebase-architecture.md) to walk the tree once you have picked a candidate to deepen. When you are unsure which entry point fits, [guide](../engineering/guide.md) routes you.
+`grilling` is a **primitive**, not a step you schedule: the single source of truth for the interview technique, kept in one place so every skill that needs an interview reaches for it instead of inventing one. [grill-me](./grill-me.md) and [grill-with-docs](../engineering/grill-with-docs.md) are its two user-invoked front doors, and `grill-with-docs` is where the main build chain begins, ahead of [to-spec](../engineering/to-spec.md). [wayfinder](../engineering/wayfinder.md) runs it to resolve decision tickets, [triage](../engineering/triage.md) to grill a vague report into a workable one, and [code-deepen](../engineering/design/code-deepen.md) to walk the tree once you have picked a candidate to deepen. When you are unsure which entry point fits, [guide](../engineering/guide.md) routes you.

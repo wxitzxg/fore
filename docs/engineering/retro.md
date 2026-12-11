@@ -54,9 +54,9 @@ Usually not, and that's the most common place `retro` pushes back. A line in `CL
 
 Nothing ships the file. The first time a session turns up a judgement-call rule for the reviewer, `retro` proposes starting it, and once you accept, [code-review](./code-review.md) reads it from then on. Any other standards doc you already keep, such as `CONTRIBUTING.md`, works the same way.
 
-**How is it different from `improve-codebase-architecture`?**
+**How is it different from `code-deepen`?**
 
-The input. [improve-codebase-architecture](./improve-codebase-architecture.md) needs nothing but the code and looks for structural improvements to it. `retro` needs a session history, and improves the environment the agent works in rather than the code. They sit side by side; neither replaces the other.
+The input. [code-deepen](./design/code-deepen.md) needs nothing but the code and looks for structural improvements to it. `retro` needs a session history, and improves the environment the agent works in rather than the code. They sit side by side; neither replaces the other.
 
 ## It's working if
 

@@ -1,10 +1,10 @@
 ---
-name: fencewright
+name: fence-wright
 description: "Scan a Maven multi-module repo and write or refresh docs/architecture/baseline.md: machine-derived structure plus human-confirmed module boundaries."
 disable-model-invocation: true
 ---
 
-# Fencewright
+# Fence Wright
 
 A baseline has two zones. The **derived** zone is what the repo *is*: its modules, module-to-module dependency edges, and external entry points, scanned at module and package level. The **curated** zone is what the modules are *meant* to be: responsibility, non-responsibility, allowed and forbidden dependencies, seam contract, cross-repo ownership, and global red lines. The scan owns the derived zone. People confirm the curated zone, one section at a time.
 
@@ -31,7 +31,7 @@ done
 
 When legacy documents exist and `docs/architecture/` does not, stop and say:
 
-> Legacy architecture documents are present (`<paths>`), and `docs/architecture/` does not exist. Run `/setup` to migrate them. `fencewright` does not migrate a layout.
+> Legacy architecture documents are present (`<paths>`), and `docs/architecture/` does not exist. Run `/setup` to migrate them. `fence-wright` does not migrate a layout.
 
 Write nothing in this case. When both layouts exist, continue, scan normally, and add one line to the final report: the legacy copies are still on disk and `/setup` removes them. When neither exists, this is a fresh repo: `mkdir -p docs/architecture`. Within an existing `docs/architecture/`, a missing `baseline.md` is also a fresh baseline; leave `glossary.md` and `adr/` alone, they are created lazily by `domain-modeling`.
 
@@ -124,7 +124,7 @@ After the modules, confirm the global red lines: ask which boundaries no module 
 
 On a rescan, leave every existing curated section untouched. List each derived module that has no `<!-- module: -->` anchor. If the user asks to fill the missing entries now, draft and confirm them in this same run; otherwise finish with:
 
-> Curated entry missing: `<module>`. The derived facts are recorded; run `/fencewright` again and confirm the missing entries.
+> Curated entry missing: `<module>`. The derived facts are recorded; run `/fence-wright` again and confirm the missing entries.
 
 That list is a prompt, never a reason to block or delay the refresh.
 
