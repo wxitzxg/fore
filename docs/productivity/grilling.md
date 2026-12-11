@@ -15,8 +15,8 @@ Typing `/grilling` directly gets you the plain interview and nothing else. Where
 | What you have | Reach for |
 | --- | --- |
 | You aren't working in a working directory | [grill-me](./grill-me.md): the same session, under a name the agent will never fire by itself |
-| You are in a working directory | [grill-with-docs](../engineering/grill-with-docs.md): the same session, and it writes `docs/architecture/glossary.md` and ADRs as it goes |
-| An effort too big to hold in one session | [wayfinder](../engineering/wayfinder.md): it charts a map and runs grilling inside the decision tickets |
+| You are in a working directory | [grill-with-docs](../engineering/discover/grill-with-docs.md): the same session, and it writes `docs/architecture/glossary.md` and ADRs as it goes |
+| An effort too big to hold in one session | [wayfinder](../engineering/discover/wayfinder.md): it charts a map and runs grilling inside the decision tickets |
 | A question that talking cannot settle: how something should look or feel | spell out the options and pick one in the interview; there is no throwaway-build escape hatch any more |
 | A skill of your own that needs an interview | Invoke `/grilling` from it, rather than writing another interview |
 
@@ -64,7 +64,7 @@ This page covers the mechanism. The things people most often want are documented
 | --- | --- |
 | The tree, the frontier, the one-question rhythm, facts vs decisions, the two scope axes | Here |
 | How long a session should run, what to do with a question you can't answer by talking, how to avoid nodding along | [grill-me](./grill-me.md) |
-| What gets written to `docs/architecture/glossary.md`, what becomes an ADR | [grill-with-docs](../engineering/grill-with-docs.md) |
+| What gets written to `docs/architecture/glossary.md`, what becomes an ADR | [grill-with-docs](../engineering/discover/grill-with-docs.md) |
 
 ## Common questions
 
@@ -93,7 +93,7 @@ That is a bug in the run, not the intended behaviour, and it was the reason fact
 No, and a cap is deliberately out of scope. Some plans need three questions and some need fifty; a fixed ceiling either truncates the hard case or feels arbitrary on the easy one. Steering in plain language is the intended control: tell it to wrap up, or stop and accept the plan where it stands. If a session is running very long, the cause is usually that the scope was too big; break the work up and grill the pieces.
 
 **I installed `grill-me` on its own and nothing happens.**
-`grill-me` is a one-line skill whose whole body is "run a `/grilling` session", so it needs this skill installed too. The same is true of `grill-with-docs`, which additionally needs [domain-modeling](../engineering/domain-modeling.md). Installing the whole set avoids the problem; installing selectively means installing the primitives as well.
+`grill-me` is a one-line skill whose whole body is "run a `/grilling` session", so it needs this skill installed too. The same is true of `grill-with-docs`, which additionally needs [domain-modeling](../engineering/discover/domain-modeling.md). Installing the whole set avoids the problem; installing selectively means installing the primitives as well.
 
 **`grill-with-docs` ran, but it never loaded `grilling`.**
 A real and unfixed rough edge, reported across harnesses and models: a skill that names another skill does not reliably cause that skill to load, and `grill-with-docs` names two. The tell is a session that asks everything at once with no recommendations attached: that is the model improvising an interview rather than running this one. Asking the agent directly whether it loaded `grilling` and `domain-modeling` usually recovers it.
@@ -114,4 +114,4 @@ A real and unfixed rough edge, reported across harnesses and models: a skill tha
 
 ## Where it fits
 
-`grilling` is a **primitive**, not a step you schedule: the single source of truth for the interview technique, kept in one place so every skill that needs an interview reaches for it instead of inventing one. [grill-me](./grill-me.md) and [grill-with-docs](../engineering/grill-with-docs.md) are its two user-invoked front doors, and `grill-with-docs` is where the main build chain begins, ahead of [to-spec](../engineering/to-spec.md). [wayfinder](../engineering/wayfinder.md) runs it to resolve decision tickets, [triage](../engineering/triage.md) to grill a vague report into a workable one, and [code-deepen](../engineering/design/code-deepen.md) to walk the tree once you have picked a candidate to deepen. When you are unsure which entry point fits, [guide](../engineering/guide.md) routes you.
+`grilling` is a **primitive**, not a step you schedule: the single source of truth for the interview technique, kept in one place so every skill that needs an interview reaches for it instead of inventing one. [grill-me](./grill-me.md) and [grill-with-docs](../engineering/discover/grill-with-docs.md) are its two user-invoked front doors, and `grill-with-docs` is where the main build chain begins, ahead of [to-spec](../engineering/ship/to-spec.md). [wayfinder](../engineering/discover/wayfinder.md) runs it to resolve decision tickets, [triage](../engineering/triage.md) to grill a vague report into a workable one, and [code-deepen](../engineering/design/code-deepen.md) to walk the tree once you have picked a candidate to deepen. When you are unsure which entry point fits, [guide](guide.md) routes you.

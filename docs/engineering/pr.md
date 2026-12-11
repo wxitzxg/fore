@@ -1,4 +1,4 @@
-> **Archived.** The `pr` skill was folded into [`submit`](./submit.md), which now writes the request body itself, so `pr` is no longer shipped. The page stays up for reference.
+> **Archived.** The `pr` skill was folded into [`submit`](ship/submit.md), which now writes the request body itself, so `pr` is no longer shipped. The page stays up for reference.
 
 ## What it does
 
@@ -15,10 +15,10 @@ Type `/pr`, or the agent reaches for it automatically whenever it is writing a P
 | Your situation | Reach for |
 | --- | --- |
 | The work is committed and you need the request body written | `pr` |
-| The code is written but nobody has reviewed it yet | [code-review](./code-review.md) first, then `pr` |
-| You also want the branch pushed and the request opened | [submit](./submit.md), which calls this skill for the body |
+| The code is written but nobody has reviewed it yet | [code-review](ship/code-review.md) first, then `pr` |
+| You also want the branch pushed and the request opened | [submit](ship/submit.md), which calls this skill for the body |
 | The request is open and review comments came back | No fore skill covers this yet; answer them directly |
-| Nothing is committed yet and you want it built | [implement](./implement.md) |
+| Nothing is committed yet and you want it built | [implement](build/implement.md) |
 
 ## The body, part by part
 
@@ -42,7 +42,7 @@ Not blindly, and that is the point of stating it. The agent that wrote the chang
 
 **Does it push the branch or open the pull request?**
 
-No. It writes body text only and performs no git or tracker writes. To push and open the request, run [submit](./submit.md), which generates the body by calling this skill and adds the closing references.
+No. It writes body text only and performs no git or tracker writes. To push and open the request, run [submit](ship/submit.md), which generates the body by calling this skill and adds the closing references.
 
 **Won't it just produce another wall of text and diagrams?**
 
@@ -83,10 +83,10 @@ It shipped first in the in-progress bucket, excluded from the plugin and install
 
 ## Where it fits
 
-`pr` is the body-writing step at the tail of the build chain, `grill-with-docs -> to-spec -> to-tickets -> implement -> code-review -> submit`, with retro closing the loop after the request goes up. In fore, push and opening are [submit](./submit.md)'s job; it calls this skill for the body.
+`pr` is the body-writing step at the tail of the build chain, `grill-with-docs -> to-spec -> to-tickets -> implement -> code-review -> submit`, with retro closing the loop after the request goes up. In fore, push and opening are [submit](ship/submit.md)'s job; it calls this skill for the body.
 
-- [submit](./submit.md) is the closest neighbour: it owns the push, the request, and the closing references, and calls this skill for the body.
-- [code-review](./code-review.md) runs before it, because a PR body should describe a diff that has already been reviewed.
-- [implement](./implement.md) builds and commits the work the body describes.
+- [submit](ship/submit.md) is the closest neighbour: it owns the push, the request, and the closing references, and calls this skill for the body.
+- [code-review](ship/code-review.md) runs before it, because a PR body should describe a diff that has already been reviewed.
+- [implement](build/implement.md) builds and commits the work the body describes.
 
-[guide](./guide.md) routes across the whole set when you are unsure which skill the situation wants.
+[guide](../productivity/guide.md) routes across the whole set when you are unsure which skill the situation wants.

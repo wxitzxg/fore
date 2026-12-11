@@ -13,8 +13,8 @@ Reach for it as soon as you have an idea worth taking seriously (a feature, a pr
 Which of the three grilling skills you want depends on what is in front of you:
 
 - **Anything, anywhere**: `grill-me`. It needs no repo and writes no files, and the subject doesn't have to be code.
-- **A codebase to align against**: [grill-with-docs](../engineering/grill-with-docs.md). The same interview, but stateful: it reads your code and keeps what it learns in `docs/architecture/glossary.md` and ADRs.
-- **Too big for one session**: [wayfinder](../engineering/wayfinder.md). It charts the effort as a map and runs grilling sessions inside it.
+- **A codebase to align against**: [grill-with-docs](../engineering/discover/grill-with-docs.md). The same interview, but stateful: it reads your code and keeps what it learns in `docs/architecture/glossary.md` and ADRs.
+- **Too big for one session**: [wayfinder](../engineering/discover/wayfinder.md). It charts the effort as a map and runs grilling sessions inside it.
 
 Leave plan mode off. Plan mode primes the agent to rush toward producing a plan, which is the opposite of staying in inquiry.
 
@@ -58,7 +58,7 @@ No. One question at a time is the default, because answers to earlier questions 
 Say so. "I don't know" is a real answer, and a question you can't answer is usually a sign the options need spelling out rather than guessing at.
 
 **Do I start a fresh session before writing the spec?**
-No. The value of the session is the context you just built. Hand the same conversation straight to [to-spec](../engineering/to-spec.md).
+No. The value of the session is the context you just built. Hand the same conversation straight to [to-spec](../engineering/ship/to-spec.md).
 
 **Does the model matter?**
 More than for most skills. Grilling leans on the model's own sense of how systems break, so give it your best one. Implementation mostly follows context and tolerates a cheaper model.
@@ -67,6 +67,6 @@ More than for most skills. Grilling leans on the model's own sense of how system
 
 `grill-me` is a **standalone you can run anywhere, on anything**. Being stateless is what makes it portable: no repo, no workspace, no setup, and no assumption that the idea is even about software. People point it at business decisions, at writing, at what to do next: anything that won't sit still in their head.
 
-That portability is the whole difference from [grill-with-docs](../engineering/grill-with-docs.md), which runs the same interview but reads a codebase to align against and records what it learns as `docs/architecture/glossary.md` and ADRs. Both sit on the [grilling](./grilling.md) primitive; `grill-me` is the user-invoked front door that carries nothing with it.
+That portability is the whole difference from [grill-with-docs](../engineering/discover/grill-with-docs.md), which runs the same interview but reads a codebase to align against and records what it learns as `docs/architecture/glossary.md` and ADRs. Both sit on the [grilling](./grilling.md) primitive; `grill-me` is the user-invoked front door that carries nothing with it.
 
-If what you grilled does turn out to be software, you can hand the same conversation to [to-spec](../engineering/to-spec.md) and carry on into the build flow (an option, not the point of the skill). When you're unsure which flow fits, [guide](../engineering/guide.md) routes you.
+If what you grilled does turn out to be software, you can hand the same conversation to [to-spec](../engineering/ship/to-spec.md) and carry on into the build flow (an option, not the point of the skill). When you're unsure which flow fits, [guide](guide.md) routes you.

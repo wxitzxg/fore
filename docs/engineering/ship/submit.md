@@ -15,7 +15,7 @@ Run it in the same session that just ran implement, before clearing or compactin
 | Implement finished and committed; push, open the request, link the issues | `submit` |
 | The request already exists and you need its link | Run submit again; it returns the link without duplicating |
 | Review comments came back on an open request | No fore skill covers this yet |
-| Nothing is committed yet | [implement](./implement.md) |
+| Nothing is committed yet | [implement](../build/implement.md) |
 
 ## Prerequisites
 
@@ -66,6 +66,6 @@ No, not silently. The request closes exactly the issues you pick in the gate: ar
 
 `submit` is the final user-driven step of the main flow: `grill-with-docs -> to-spec -> to-tickets -> implement -> submit -> manual merge`.
 
-- [implement](./implement.md) is the closest neighbour: it builds and commits what submit pushes, and its session context supplies the linked issues.
+- [implement](../build/implement.md) is the closest neighbour: it builds and commits what submit pushes, and its session context supplies the linked issues.
 
-[guide](./guide.md) routes across the whole set when you are unsure which skill the situation wants.
+[guide](../../productivity/guide.md) routes across the whole set when you are unsure which skill the situation wants.

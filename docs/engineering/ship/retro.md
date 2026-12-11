@@ -56,7 +56,7 @@ Nothing ships the file. The first time a session turns up a judgement-call rule 
 
 **How is it different from `code-deepen`?**
 
-The input. [code-deepen](./design/code-deepen.md) needs nothing but the code and looks for structural improvements to it. `retro` needs a session history, and improves the environment the agent works in rather than the code. They sit side by side; neither replaces the other.
+The input. [code-deepen](../design/code-deepen.md) needs nothing but the code and looks for structural improvements to it. `retro` needs a session history, and improves the environment the agent works in rather than the code. They sit side by side; neither replaces the other.
 
 ## It's working if
 
@@ -76,6 +76,6 @@ grill-with-docs → to-spec → to-tickets → implement → code-review → ret
 Run it after a build worth learning from, in the same session or pointed at that session's log. A smooth build can skip it.
 
 - [code-review](./code-review.md) is the reviewer agent `retro` most often tunes: new coding standards land where its Standards axis reads them.
-- [writing-for-agents](../productivity/writing-for-agents.md) sets the writing style for every steering file and skill `retro` proposes, and `retro` loads it before it starts.
+- [writing-for-agents](../../productivity/writing-for-agents.md) sets the writing style for every steering file and skill `retro` proposes, and `retro` loads it before it starts.
 
-[guide](./guide.md) routes across the whole set when you are unsure which skill the situation wants.
+[guide](../../productivity/guide.md) routes across the whole set when you are unsure which skill the situation wants.

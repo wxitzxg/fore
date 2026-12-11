@@ -17,7 +17,7 @@ Four situations are the whole trigger:
 | Sending the work to a colleague | They need something they can read |
 | Forking a side task found mid-phase | You keep working; a second agent takes the fork |
 
-For anything else (same harness, same directory, you are done grilling and moving to implementation), `/compact` is the move. [guide](../engineering/guide.md) carries the ordered tree over all five options at a phase boundary.
+For anything else (same harness, same directory, you are done grilling and moving to implementation), `/compact` is the move. [guide](guide.md) carries the ordered tree over all five options at a phase boundary.
 
 ## Branching is the use people skip
 
@@ -71,4 +71,4 @@ Both work; they suit different situations. As a skill it ships and updates throu
 
 ## Where it fits
 
-`handoff` is a **reach-for-it-anytime standalone** that lives at the seam between sessions rather than inside a build chain, but a narrow one, and the honest map is that you'll use it less often than the other four options at a phase boundary. [guide](../engineering/guide.md) carries the tree that orders those five, and routes you over the rest of the set.
+`handoff` is a **reach-for-it-anytime standalone** that lives at the seam between sessions rather than inside a build chain, but a narrow one, and the honest map is that you'll use it less often than the other four options at a phase boundary. [guide](guide.md) carries the tree that orders those five, and routes you over the rest of the set.

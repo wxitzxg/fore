@@ -1,5 +1,16 @@
 # fore
 
+## Unreleased
+
+Bucket restructure: a two-domain, workflow-stage layout, a second `fore-core` plugin, and three renames:
+
+- `skills/engineering/` now groups its skills by workflow stage: `discover/` (grill-with-docs, wayfinder, domain-modeling), `design/` (codebase-design, code-deepen, fence-wright, fence-walker), `build/` (implement, implement-spec, tdd, bug-diagnosis), `ship/` (setup, to-spec, to-tickets, submit, mr-gate, code-review, retro), with `triage` staying at the bucket root as the on-ramp. `productivity/` keeps its name and gains the semantics "non-pipeline daily skills", including the four core skills.
+- Three renames for retrieval: `diagnosing-bugs` to `bug-diagnosis`, `improve-codebase-architecture` to `code-deepen`, and `fencewright` to `fence-wright`.
+- `prototype` is removed outright, including its workflow hooks (wayfinder's `prototype` ticket type, the guide's prototype detour); its docs page stays archived.
+- New `fore-core` plugin shipping exactly grilling, guide, research and wait-what, installable from the same `wxitzxg` marketplace alongside the full `fore` plugin.
+- `misc/` redefined as a shelf for rarely-used-but-wanted skills (new resident: `wizard`); not promoted, no docs page, promoted back when usage justifies.
+- READMEs resynchronized: the top-level README groups entries by domain and stage, and each bucket README lists exactly its residents. Docs pages moved to mirror the tree at `docs/<bucket>/[stage/]<skill>.md`; all cross-links corrected.
+
 ## 0.3.0
 
 Ship/defer split and a new worktree skill:

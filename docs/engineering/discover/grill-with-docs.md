@@ -1,6 +1,6 @@
 ## What it does
 
-`grill-with-docs` interviews you about a plan or design until you and the agent share one understanding of it, and writes the vocabulary and the hard decisions into your repo while it does. It is the same interview [grill-me](../productivity/grill-me.md) runs (one question at a time, then wait, then the next question), pointed at a codebase.
+`grill-with-docs` interviews you about a plan or design until you and the agent share one understanding of it, and writes the vocabulary and the hard decisions into your repo while it does. It is the same interview [grill-me](../../productivity/grill-me.md) runs (one question at a time, then wait, then the next question), pointed at a codebase.
 
 It is **stateful**. Every other grilling skill leaves the session in your head; this one leaves files on disk. A term gets resolved and it lands in `docs/architecture/glossary.md` the moment it resolves, not batched at the end. A decision passes three gates and it lands as an ADR. That is the whole difference, and it is also the source of most of the trouble people have with the skill: the artifacts are real files in a real repo, so they can be absent when you expected them, and they can drift when more than one person is writing them.
 
@@ -14,11 +14,11 @@ Reach for it at the start of a change, in a repo, when the plan is still fuzzy a
 
 | What you have | Reach for |
 | --- | --- |
-| You aren't working in a working directory at all | [grill-me](../productivity/grill-me.md) |
+| You aren't working in a working directory at all | [grill-me](../../productivity/grill-me.md) |
 | A repo, and a change you can settle in one session | `grill-with-docs` |
 | An effort too big to hold in one session (a greenfield build, a large feature) | [wayfinder](./wayfinder.md) |
 | A repo with no domain docs at all, and no particular feature in mind | `grill-with-docs`, aimed at the repo rather than a change |
-| A decision blocked on knowledge in someone else's head | [to-questionnaire](../productivity/to-questionnaire.md) |
+| A decision blocked on knowledge in someone else's head | [to-questionnaire](../../productivity/to-questionnaire.md) |
 
 The wayfinder split comes down to session count: `/grill-with-docs` for single-session planning, `/wayfinder` for multi-session planning.
 
@@ -28,7 +28,7 @@ The skill writes into your repo, so you need to be somewhere it is safe to write
 
 It needs the architecture baseline already in place at `docs/architecture/baseline.md`. Without it the session refuses before the first question. On a fresh repo, run `/fence-wright` to create the baseline and its layout; when legacy architecture documents exist (`GLOSSARY.md`, `CONTEXT.md`, `GLOSSARY-MAP.md`, `CONTEXT-MAP.md`, `docs/adr/`, `.agents/adr/`, `docs/decisions/`), run `/setup` to migrate them into `docs/architecture/`. The gate has no verbal fallback: naming a module in conversation is not a substitute for the file.
 
-It also needs three other skills present, because its own `SKILL.md` delegates to them: [grilling](../productivity/grilling.md) supplies the interview, [domain-modeling](./domain-modeling.md) supplies the glossary and ADR writing, and [fence-walker](./fence-walker.md) records a positioning decision in the baseline's curated zone. Installing `grill-with-docs` alone gets you a skill that does not work.
+It also needs three other skills present, because its own `SKILL.md` delegates to them: [grilling](../../productivity/grilling.md) supplies the interview, [domain-modeling](./domain-modeling.md) supplies the glossary and ADR writing, and [fence-walker](../design/fence-walker.md) records a positioning decision in the baseline's curated zone. Installing `grill-with-docs` alone gets you a skill that does not work.
 
 ## The paper trail
 
@@ -41,7 +41,7 @@ Four things come out of a session, and they are not equal.
 | A decision that is hard to reverse, surprising without context, and a real trade-off | An ADR under `docs/architecture/adr/` |
 | Everything else you decided | The conversation, and nowhere else |
 
-The last row is the one that catches people out. `docs/architecture/glossary.md` is a glossary and is deliberately kept as one: no implementation details, no spec, no scratch notes. ADRs are gated on all three conditions at once, so most decisions do not qualify and most sessions produce none. A session that yields a sharper glossary and zero ADRs is working as designed, but it means the bulk of what you agreed exists only in the context window you agreed it in. Hand that same conversation to [to-spec](./to-spec.md) rather than clearing it.
+The last row is the one that catches people out. `docs/architecture/glossary.md` is a glossary and is deliberately kept as one: no implementation details, no spec, no scratch notes. ADRs are gated on all three conditions at once, so most decisions do not qualify and most sessions produce none. A session that yields a sharper glossary and zero ADRs is working as designed, but it means the bulk of what you agreed exists only in the context window you agreed it in. Hand that same conversation to [to-spec](../ship/to-spec.md) rather than clearing it.
 
 A positioning decision is different from an ADR and from an incidental implementation choice. It is recorded the moment the conversation settles it, through `fence-walker`, with no second confirmation prompt. Only the curated zone changes; the derived zone is machine-written by `/fence-wright` and stays untouched.
 
@@ -68,19 +68,19 @@ Scope decides it. Use this for anything you can settle in one session; use [wayf
 Two known causes. The mundane one: nothing qualified. ADRs need all three gates, and a session about a change with no new vocabulary genuinely has nothing to write. The real bug: when the skill runs inside another orchestration layer (a spec-driven-development wrapper, a multi-agent framework, a rule that invokes it as a step in someone else's pipeline), the file-writing half is reported to silently not happen, while the interview still runs. This is filed and unfixed. If you are in that setup, check the working directory before you trust the session's output.
 
 **It asked everything at once, with no recommendations, and never mentioned `docs/architecture/glossary.md`.**
-That is the skill failing to load its three dependencies. `SKILL.md` delegates the work, so an agent that does not pick up [grilling](../productivity/grilling.md), [domain-modeling](./domain-modeling.md), and [fence-walker](./fence-walker.md) guesses at what grilling means, and you get an undifferentiated question dump. Partial loading is the more confusing case: `grilling` loads and `domain-modeling` does not, and you get a good interview with no paper trail; `fence-walker` missing is quieter still, because a positioning decision then stays in the conversation instead of reaching the baseline. It correlates with model and effort level, and it is the most reported problem with this skill. If you suspect it, ask the agent directly which skills it loaded.
+That is the skill failing to load its three dependencies. `SKILL.md` delegates the work, so an agent that does not pick up [grilling](../../productivity/grilling.md), [domain-modeling](./domain-modeling.md), and [fence-walker](../design/fence-walker.md) guesses at what grilling means, and you get an undifferentiated question dump. Partial loading is the more confusing case: `grilling` loads and `domain-modeling` does not, and you get a good interview with no paper trail; `fence-walker` missing is quieter still, because a positioning decision then stays in the conversation instead of reaching the baseline. It correlates with model and effort level, and it is the most reported problem with this skill. If you suspect it, ask the agent directly which skills it loaded.
 
 **It refused to start and said the baseline is missing.**
 That is the hard gate, not a bug. The session does not interview without `docs/architecture/baseline.md`, because the baseline is what bounds which modules and which decisions the session may settle. Run `/fence-wright` on a fresh repo; when legacy architecture documents exist (`GLOSSARY.md`, `CONTEXT.md`, `docs/adr/`, `.agents/adr/`, `docs/decisions/`), run `/setup` to migrate them into `docs/architecture/`. Naming a module in the conversation does not bypass the gate.
 
 **Where did all my other decisions go?**
-Into the conversation only. This is the most substantive open complaint about the skill: the glossary is not a spec, most answers do not earn an ADR, and there is no ledger tying each resolved answer through to a spec, a ticket and a test. Precise answers (ordering guarantees, negative requirements, numeric defaults) get softened into weaker prose downstream, and the result can look complete while missing the thing you actually decided. The mitigation available today is to keep the session and feed it straight to [to-spec](./to-spec.md), and to re-read the spec against your own answers rather than assuming it captured them.
+Into the conversation only. This is the most substantive open complaint about the skill: the glossary is not a spec, most answers do not earn an ADR, and there is no ledger tying each resolved answer through to a spec, a ticket and a test. Precise answers (ordering guarantees, negative requirements, numeric defaults) get softened into weaker prose downstream, and the result can look complete while missing the thing you actually decided. The mitigation available today is to keep the session and feed it straight to [to-spec](../ship/to-spec.md), and to re-read the spec against your own answers rather than assuming it captured them.
 
 **Can I point it at an existing repo that has no docs at all?**
-Yes. This is the right skill for a codebase with no ADRs, no domain language and no design principles: invoke it and say "help me document my repo". The community pattern pairs it with [code-deepen](./design/code-deepen.md) for building or repairing a `docs/architecture/glossary.md`. Expect to steer it: it will read code and ask you about what it finds, and you are the one who says which of the words already in the codebase are the right ones.
+Yes. This is the right skill for a codebase with no ADRs, no domain language and no design principles: invoke it and say "help me document my repo". The community pattern pairs it with [code-deepen](../design/code-deepen.md) for building or repairing a `docs/architecture/glossary.md`. Expect to steer it: it will read code and ask you about what it finds, and you are the one who says which of the words already in the codebase are the right ones.
 
 **What should I do when the session ends?**
-Follow the close described above: the agent's classification names the one next step. A recorded decision ends there; a small change goes to [implement](./implement.md); a multi-session build means you type `/to-spec` and then `/to-tickets` yourself, before clearing context.
+Follow the close described above: the agent's classification names the one next step. A recorded decision ends there; a small change goes to [implement](../build/implement.md); a multi-session build means you type `/to-spec` and then `/to-tickets` yourself, before clearing context.
 
 **Why is it called that?**
 Nobody is happy with the name. There is an open suggestion to rename it `grill-domain-model`, which describes the behaviour more honestly. Nothing has moved on it. If a rename ever lands, the docs page moves with it and the URL changes.
@@ -105,4 +105,4 @@ Nobody is happy with the name. There is an open suggestion to rename it `grill-d
 grill-with-docs → to-spec → to-tickets → implement → code-review → retro
 ```
 
-It comes before anything is written down as a spec: it produces the shared understanding and settled vocabulary that [to-spec](./to-spec.md) then synthesises without interviewing you again. Its close neighbours are [grill-me](../productivity/grill-me.md), the same interview with no repo and no files, [domain-modeling](./domain-modeling.md), the glossary-and-ADR discipline it drives, and [fence-walker](./fence-walker.md), the sidecar that keeps the baseline's curated zone current while the interview runs; the first two sit on the [grilling](../productivity/grilling.md) primitive. Upstream of it, [wayfinder](./wayfinder.md) charts efforts too large for one session and can hand parts of the map back down to it. When you're unsure which skill or flow fits, [guide](./guide.md) routes you.
+It comes before anything is written down as a spec: it produces the shared understanding and settled vocabulary that [to-spec](../ship/to-spec.md) then synthesises without interviewing you again. Its close neighbours are [grill-me](../../productivity/grill-me.md), the same interview with no repo and no files, [domain-modeling](./domain-modeling.md), the glossary-and-ADR discipline it drives, and [fence-walker](../design/fence-walker.md), the sidecar that keeps the baseline's curated zone current while the interview runs; the first two sit on the [grilling](../../productivity/grilling.md) primitive. Upstream of it, [wayfinder](./wayfinder.md) charts efforts too large for one session and can hand parts of the map back down to it. When you're unsure which skill or flow fits, [guide](../../productivity/guide.md) routes you.

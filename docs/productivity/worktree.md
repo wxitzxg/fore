@@ -41,4 +41,4 @@ The name is the second half of it. A slug that says what the worktree is *for* i
 
 ## Where it fits
 
-`worktree` is a **reach-for-it-anytime standalone**, a clean-room opener before work rather than a step inside a build chain. Its nearest neighbour is [handoff](./handoff.md), which moves context rather than a checkout. [guide](../engineering/guide.md) carries the full map and routes you from the opening of a task to the rest of the set.
+`worktree` is a **reach-for-it-anytime standalone**, a clean-room opener before work rather than a step inside a build chain. Its nearest neighbour is [handoff](./handoff.md), which moves context rather than a checkout. [guide](guide.md) carries the full map and routes you from the opening of a task to the rest of the set.

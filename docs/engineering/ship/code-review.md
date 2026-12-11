@@ -12,10 +12,10 @@ Type `/code-review`, or the agent reaches for it automatically when you ask to r
 | --- | --- |
 | A diff exists and you want to know if it is built right *and* is the right thing | `code-review` |
 | You want bugs hunted in the diff: null paths, races, off-by-one | Claude Code's own built-in review, not this one (see the name clash below) |
-| Nothing is written yet and you want it written test-first | [tdd](./tdd.md) |
-| A whole spec needs building, review included | [implement](./implement.md), which calls this skill itself |
-| The whole codebase has drifted, not one diff | [code-deepen](./design/code-deepen.md) |
-| Something is broken and you do not know why | [bug-diagnosis](./build/bug-diagnosis.md) |
+| Nothing is written yet and you want it written test-first | [tdd](../build/tdd.md) |
+| A whole spec needs building, review included | [implement](../build/implement.md), which calls this skill itself |
+| The whole codebase has drifted, not one diff | [code-deepen](../design/code-deepen.md) |
+| Something is broken and you do not know why | [bug-diagnosis](../build/bug-diagnosis.md) |
 
 You must supply the fixed point. If you do not, the skill asks for one rather than guessing; it then checks the ref resolves and the diff is non-empty before spawning anything, so a typo'd branch name fails in front of you instead of inside two sub-agents.
 
@@ -57,7 +57,7 @@ Known open bug, reproduced by several people and in more than one harness. The S
 
 **Should I run it in the same session that wrote the code?**
 
-Prefer a fresh one. As one reader put it: "Same context reviewing itself isn't review, it's confirmation bias with a slash command." The reviewing agent in the authoring session holds every assumption that shaped the code, which is exactly the context an independent reviewer would not have. This is also why people ask for [implement](./implement.md) without its built-in review step: it runs the review inside the session that just wrote the diff. Invoking `/code-review` yourself from a clean session is the honest version.
+Prefer a fresh one. As one reader put it: "Same context reviewing itself isn't review, it's confirmation bias with a slash command." The reviewing agent in the authoring session holds every assumption that shaped the code, which is exactly the context an independent reviewer would not have. This is also why people ask for [implement](../build/implement.md) without its built-in review step: it runs the review inside the session that just wrote the diff. Invoking `/code-review` yourself from a clean session is the honest version.
 
 **After every ticket, or once at the end?**
 
@@ -87,10 +87,10 @@ No. It diffs `<fixed-point>...HEAD`, three-dot, which is measured from the merge
 
 `code-review` is the review step near the tail of the build chain: `grill-with-docs → to-spec → to-tickets → implement → code-review → retro`. It also stands alone on any branch or PR you point it at.
 
-- [implement](./implement.md) is the closest neighbour: it drives the build and calls this skill as its own closing review before committing. [implement-spec](./implement-spec.md) does the same once, over the whole integration branch.
+- [implement](../build/implement.md) is the closest neighbour: it drives the build and calls this skill as its own closing review before committing. [implement-spec](../build/implement-spec.md) does the same once, over the whole integration branch.
 - [retro](./retro.md) comes after it and tunes it: when a session shows the review missing a class of mistake, `retro` proposes the check or the `CODING_STANDARDS.md` rule the Standards axis then reads.
 - [submit](./submit.md) writes the pull request body and opens the request once the reviewed work goes up.
 - [to-spec](./to-spec.md) and [to-tickets](./to-tickets.md) produce the document the Spec axis checks against; a vague spec makes that axis vague.
-- [code-deepen](./design/code-deepen.md) is the whole-codebase counterpart: this skill only ever looks at one diff.
+- [code-deepen](../design/code-deepen.md) is the whole-codebase counterpart: this skill only ever looks at one diff.
 
-[guide](./guide.md) routes across the whole set when you are unsure which skill the situation wants.
+[guide](../../productivity/guide.md) routes across the whole set when you are unsure which skill the situation wants.

@@ -14,9 +14,9 @@ Reach for it when the next step is *finding something out* from outside the work
 | --- | --- |
 | An external fact a decision is waiting on | `research` |
 | A decision made *with* you, by interview | [grilling](../productivity/grilling.md) |
-| A durable architecture decision, written into `docs/architecture/glossary.md` and ADRs | [grill-with-docs](./grill-with-docs.md) |
-| To find out whether an approach works in your codebase | [grill-with-docs](./grill-with-docs.md) |
-| A plan too big to hold in one session | [wayfinder](./wayfinder.md) |
+| A durable architecture decision, written into `docs/architecture/glossary.md` and ADRs | [grill-with-docs](../engineering/discover/grill-with-docs.md) |
+| To find out whether an approach works in your codebase | [grill-with-docs](../engineering/discover/grill-with-docs.md) |
+| A plan too big to hold in one session | [wayfinder](../engineering/discover/wayfinder.md) |
 
 The line between `research` and `grill-with-docs` is the **shelf life of what comes back**. Research produces short-lived assets: what this library's auth mechanism does as of this week. An ADR records a decision you keep. If what you are producing is a decision rather than a fact, you are grilling, not researching.
 
@@ -70,4 +70,4 @@ No, it now fires them for you. In the unreleased changes since v1.1, a charting 
 
 ## Where it fits
 
-A reach-for-it-anytime standalone that feeds the thinking skills rather than sitting in the build chain. Its file is something to take *into* the flow: [grilling](../productivity/grilling.md) and [grill-with-docs](./grill-with-docs.md) ask sharper questions when the facts are already on the table, and [to-spec](./to-spec.md) can synthesise against it. [wayfinder](./wayfinder.md) is the one skill that invokes it directly, resolving each research ticket on its map with a `/research` subagent. For the whole map, see [guide](./guide.md).
+A reach-for-it-anytime standalone that feeds the thinking skills rather than sitting in the build chain. Its file is something to take *into* the flow: [grilling](../productivity/grilling.md) and [grill-with-docs](../engineering/discover/grill-with-docs.md) ask sharper questions when the facts are already on the table, and [to-spec](../engineering/ship/to-spec.md) can synthesise against it. [wayfinder](../engineering/discover/wayfinder.md) is the one skill that invokes it directly, resolving each research ticket on its map with a `/research` subagent. For the whole map, see [guide](./guide.md).

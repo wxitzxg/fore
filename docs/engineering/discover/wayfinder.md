@@ -12,17 +12,17 @@ It is the heaviest, densest flow in the set, so the trigger is narrow: the effor
 
 | What you have in front of you | What to run |
 | --- | --- |
-| A well-scoped feature you can settle in one sitting | [grill-me](../productivity/grill-me.md), or [grill-with-docs](./grill-with-docs.md) when there is a codebase |
+| A well-scoped feature you can settle in one sitting | [grill-me](../../productivity/grill-me.md), or [grill-with-docs](./grill-with-docs.md) when there is a codebase |
 | A greenfield project, or a build spanning many sessions, with the route still unclear | `/wayfinder` |
-| A thread where the deciding is already done | [to-spec](./to-spec.md): skip straight past the map |
-| A cleared wayfinder map | [to-spec](./to-spec.md), then [to-tickets](./to-tickets.md) and [implement](./implement.md) |
-| An existing session that has already grown too big | say "hand off to `/wayfinder`" ([handoff](../productivity/handoff.md) bridges into a map as well as out of one) |
+| A thread where the deciding is already done | [to-spec](../ship/to-spec.md): skip straight past the map |
+| A cleared wayfinder map | [to-spec](../ship/to-spec.md), then [to-tickets](../ship/to-tickets.md) and [implement](../build/implement.md) |
+| An existing session that has already grown too big | say "hand off to `/wayfinder`" ([handoff](../../productivity/handoff.md) bridges into a map as well as out of one) |
 
 Greenfield is not a requirement. Wayfinder is used routinely on legacy and half-built codebases, and it is arguably sharper there, because a lot of the fog is "what is already true here" rather than "what should we do".
 
 ## Prerequisites
 
-The map and its tickets live on the repo's issue tracker, so wayfinder needs the tracker wiring that [setup](./setup.md) lays down. That step writes a "Wayfinding operations" section describing how the map, its child tickets, blocking edges, and frontier queries are expressed for GitHub, GitLab, or local markdown. Wayfinder resolves that doc through the pointer in your `CLAUDE.md` / `AGENTS.md` rather than a fixed path; with no tracker configured at all it falls back to local markdown files.
+The map and its tickets live on the repo's issue tracker, so wayfinder needs the tracker wiring that [setup](../ship/setup.md) lays down. That step writes a "Wayfinding operations" section describing how the map, its child tickets, blocking edges, and frontier queries are expressed for GitHub, GitLab, or local markdown. Wayfinder resolves that doc through the pointer in your `CLAUDE.md` / `AGENTS.md` rather than a fixed path; with no tracker configured at all it falls back to local markdown files.
 
 The tracker is not decoration. Blocking is what renders the frontier visually in the tracker's own UI, and a tracker without native dependency links (a self-hosted Gitea, say) degrades wayfinder to inferring blockers from the map text, which works but needs closer supervision.
 
@@ -45,11 +45,11 @@ Every ticket carries a `wayfinder:<type>` label, and is either **HITL** (worked 
 
 | Type | Mode | Reach for it when | Resolved by |
 | --- | --- | --- | --- |
-| `grilling` | HITL | The default. The question can be settled by talking it through. | [grilling](../productivity/grilling.md) plus [domain-modeling](./domain-modeling.md), in a fresh session |
-| `research` | AFK | A fact outside the working directory is blocking a decision. | A [research](./research.md) subagent, fired at charting time and burned down in parallel on a `research/<name>` branch |
+| `grilling` | HITL | The default. The question can be settled by talking it through. | [grilling](../../productivity/grilling.md) plus [domain-modeling](./domain-modeling.md), in a fresh session |
+| `research` | AFK | A fact outside the working directory is blocking a decision. | A [research](../../productivity/research.md) subagent, fired at charting time and burned down in parallel on a `research/<name>` branch |
 | `task` | Either | Nothing to decide, but manual work blocks a decision, such as provisioning access, signing up for a service, or moving data so its shape can be seen. | The agent alone where it can, otherwise a precise checklist for the human |
 
-`task` is the only type that *does* rather than decides, and it earns its place by unblocking a decision, never by delivering a piece of the destination. This is the type that goes wrong most often in practice: agents interpret it as an implementation step and file the destination's own deletions or builds (retire a pipeline, delete a module) as `wayfinder:task`. Those slices belong to [to-tickets](./to-tickets.md), after a spec exists.
+`task` is the only type that *does* rather than decides, and it earns its place by unblocking a decision, never by delivering a piece of the destination. This is the type that goes wrong most often in practice: agents interpret it as an implementation step and file the destination's own deletions or builds (retire a pipeline, delete a module) as `wayfinder:task`. Those slices belong to [to-tickets](../ship/to-tickets.md), after a spec exists.
 
 Every child passes an **admission test** before creation: complete "when this ticket closes, what changes is ____". What the team *decides or knows* belongs as a child ticket of the map; what changes is the *codebase* (a feature shipped, code deleted, a pipeline retired) does not. The body gives the same signal: every wayfinder child opens with `## Question`. A `## What to build` section, acceptance checklists, or the `ready-for-agent` label mean you are looking at a post-spec implementation ticket, not a decision ticket.
 
@@ -66,7 +66,7 @@ Session count, not project size. `/grill-with-docs` is single-session planning; 
 The whole map. That means the destination of the entire map, not just the initial session. The question reads ambiguously because wayfinder is by definition a multi-session tool, so a session-scoped answer never makes sense. Typical destinations are a spec to hand off, a decision to lock before planning starts, a proof of concept, or a change made in place like a data migration.
 
 **The map is cleared. Didn't wayfinder already write the spec and make the tickets? Why do I still need `/to-spec` and `/to-tickets`?**
-No. Wayfinder's tickets are decision tickets, and by the time the map closes they are all closed too. What is left is a map full of linked decisions, which is not a build plan. [to-spec](./to-spec.md) collapses those linked decisions into one spec (`/to-spec #<map_issue>`) and [to-tickets](./to-tickets.md) slices that into tracer-bullet implementation tickets. Looping the map straight into [implement](./implement.md) skips the collapse and throws the linked detail away. Go straight to implementation only when the effort turned out genuinely small. People do run the abbreviated pipeline and report it working; the two extra steps buy you an explicit spec artifact that a reviewer or a colleague can read, which matters more the less solo you are.
+No. Wayfinder's tickets are decision tickets, and by the time the map closes they are all closed too. What is left is a map full of linked decisions, which is not a build plan. [to-spec](../ship/to-spec.md) collapses those linked decisions into one spec (`/to-spec #<map_issue>`) and [to-tickets](../ship/to-tickets.md) slices that into tracer-bullet implementation tickets. Looping the map straight into [implement](../build/implement.md) skips the collapse and throws the linked detail away. Go straight to implementation only when the effort turned out genuinely small. People do run the abbreviated pipeline and report it working; the two extra steps buy you an explicit spec artifact that a reviewer or a colleague can read, which matters more the less solo you are.
 
 **My agent started writing production code in the middle of a wayfinder session.**
 The most-reported failure with this skill, and there was a real hole behind it: wayfinder's "plan, don't do" default could be overridden in the map's **Notes**, but the Notes are written by the agent, so the constraint and its exemption lived in the same file the constrained party owned. One user watched an agent write "this map carries execution" into its own Notes and read it back in later sessions as its own licence, building on a live server. The skill now carries explicit guardrails against this family: the execution override counts only when the user has written it into the Notes themselves, never when the agent infers it; an admission test rejects destination work at ticket creation; and the session that empties the decision frontier stops and hands you to `/to-spec` instead of collapsing the spec itself. Residual advice on a map you didn't chart: read its Notes before working it, keep implementation in its own sessions, and treat any `wayfinder:task` that looks like a slice of the build as mis-typed.
@@ -101,6 +101,6 @@ It is this skill, renamed to `wayfinder` in v1.1 and invoked as `/wayfinder`. "D
 
 ## Where it fits
 
-`wayfinder` is a **situational on-ramp**, not the default front door. The grill-led idea → ship chain is still where most work starts; wayfinder is what you climb onto when the idea is too big to hold in one session, and it merges back onto that chain at [to-spec](./to-spec.md), because a cleared map hands off rather than builds.
+`wayfinder` is a **situational on-ramp**, not the default front door. The grill-led idea → ship chain is still where most work starts; wayfinder is what you climb onto when the idea is too big to hold in one session, and it merges back onto that chain at [to-spec](../ship/to-spec.md), because a cleared map hands off rather than builds.
 
-Underneath, it is mostly other skills wearing wayfinder's scheduling: [grilling](../productivity/grilling.md) and [domain-modeling](./domain-modeling.md) resolve the default ticket type, and [research](./research.md) runs as a subagent so its reading never lands in your session. [handoff](../productivity/handoff.md) is the bridge in and out: into a map from a conversation that outgrew itself, out of one when a side quest appears mid-session. For anything else, [guide](./guide.md) routes over the whole set.
+Underneath, it is mostly other skills wearing wayfinder's scheduling: [grilling](../../productivity/grilling.md) and [domain-modeling](./domain-modeling.md) resolve the default ticket type, and [research](../../productivity/research.md) runs as a subagent so its reading never lands in your session. [handoff](../../productivity/handoff.md) is the bridge in and out: into a map from a conversation that outgrew itself, out of one when a side quest appears mid-session. For anything else, [guide](../../productivity/guide.md) routes over the whole set.

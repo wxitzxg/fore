@@ -65,7 +65,7 @@ Always present. Situate the skill in the system in a sentence or two:
 
 - **Role.** Name it: a **chain step** (`grill-with-docs -> to-spec -> to-tickets -> implement -> code-review`), a **run-once setup** (`setup`), **periodic maintenance** (`code-deepen`, "every few days"), or a **reach-for-it-anytime standalone** (`bug-diagnosis`, `prototype`, `handoff`). A standalone's map is one honest sentence, which is far better than omitting the section.
 - **Neighbours.** The one or two siblings that matter, each with a because-clause, linked relatively.
-- **The map.** Point to [guide](../docs/engineering/guide.md), the router over the whole set, so this page stays a node and never has to redraw the graph.
+- **The map.** Point to the guide docs page (`docs/productivity/guide.md`), the router over the whole set, so this page stays a node and never has to redraw the graph.
 
 </page-template>
 
