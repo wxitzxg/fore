@@ -79,7 +79,9 @@ A non-fast-forward rejection stops here:
 
 > The push was rejected because origin/<branch> has commits this branch does not. Rebase onto origin/<branch>, or merge it into your branch, resolve, commit, and run /submit again. Submit never force pushes.
 
-4. **Open the request.** Follow the command in [PLATFORMS.md](PLATFORMS.md). Print the URL and stop.
+4. **Open the request.** Follow the command in [PLATFORMS.md](PLATFORMS.md). Print the URL.
+
+5. **Close the loop.** After the URL, one sentence: `/retro` closes the loop in this session, before context clears. If the user declines, that sentence was the whole step; no follow-up.
 
 ## Boundaries
 

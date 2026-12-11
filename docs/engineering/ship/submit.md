@@ -1,6 +1,6 @@
 ## What it does
 
-`submit` pushes the current branch to `origin`, opens one pull request on GitHub or merge request on GitLab, prints the link, and stops. It writes the body itself (Summary, Evidence, Merge Danger) and appends `Closes #<n>` references so that merging the request by hand closes the linked issues on the tracker.
+`submit` pushes the current branch to `origin`, opens one pull request on GitHub or merge request on GitLab, prints the link, reminds you once that [retro](./retro.md) closes the loop in this session before context clears, and stops. It writes the body itself (Summary, Evidence, Merge Danger) and appends `Closes #<n>` references so that merging the request by hand closes the linked issues on the tracker.
 
 You drive every irreversible step. Submit never merges, never waits on checks, never force pushes, and never does post-merge cleanup. It closes exactly the issues you pick in the gate, and nothing else: arguments and session context supply candidates, and branch-name digits are listed but only close when you pick them.
 
@@ -41,6 +41,10 @@ Origin is the only target, and the base branch must live inside it; a request na
 **Why must I run it in the same session, before clearing context?**
 
 Because issue identity comes from session context. When implement was given a ticket or a ticket set, submit reads that directly; after `/clear`, that fact is gone and all that remains is pattern matching on the branch name, which submit treats as a suggestion rather than a fact. Running submit before clearing is what makes the closing references trustworthy.
+
+**Why the /retro reminder at the end, and what if I decline it?**
+
+Because retros are rare but the session is the only place to run one honestly: after context clears, the work is a diff instead of a memory. So after the request opens, submit says once that `/retro` closes the loop in this session. If you decline, that sentence was the whole reminder; submit never follows up.
 
 **Will it merge once CI passes?**
 
