@@ -8,7 +8,7 @@ Read [architecture.md](./architecture.md) first. It states the layout, the read 
 
 This repo is single-context and uses that layout. For domain work, use the glossary for vocabulary and read the ADRs that touch the area you are about to change.
 
-If a referenced file does not exist, **proceed silently**. Don't flag its absence; don't suggest creating them upfront. The `/domain-modeling` skill (reached via `/grill-with-docs` and `/improve-codebase-architecture`) creates the glossary and ADRs lazily when terms or decisions actually get resolved.
+If a referenced file does not exist, **proceed silently**. Don't flag its absence; don't suggest creating them upfront. The `/domain-modeling` skill (reached via `/grill-with-docs` and `/code-deepen`) creates the glossary and ADRs lazily when terms or decisions actually get resolved.
 
 ## Use the glossary's vocabulary
 

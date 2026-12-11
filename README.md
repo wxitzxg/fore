@@ -164,7 +164,7 @@ This is built in to every layer of these skills:
 
 - [`/to-spec`](./skills/engineering/to-spec/SKILL.md) quizzes you about which modules you are touching before creating a spec
 
-And crucially, [`/improve-codebase-architecture`](./skills/engineering/improve-codebase-architecture/SKILL.md) surveys a codebase for deepening opportunities and hands you the candidates. It is a survey, not a rescue: on a genuinely old codebase it will find real candidates, but it will not untangle the mud for you.
+And crucially, [`/code-deepen`](./skills/engineering/design/code-deepen/SKILL.md) surveys a codebase for deepening opportunities and hands you the candidates. It is a survey, not a rescue: on a genuinely old codebase it will find real candidates, but it will not untangle the mud for you.
 
 ### Summary
 
@@ -183,7 +183,7 @@ Skills for code work.
 - **[guide](./skills/engineering/guide/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)**: Grilling session that builds your project's domain model, sharpening terminology and updating `docs/architecture/glossary.md` and ADRs inline.
 - **[triage](./skills/engineering/triage/SKILL.md)**: Move issues through a state machine of triage roles.
-- **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
+- **[code-deepen](./skills/engineering/design/code-deepen/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
 - **[setup](./skills/engineering/setup/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, triage labels, architecture doc layout). Run once per repo before using the other engineering skills.
 - **[fencewright](./skills/engineering/fencewright/SKILL.md)**: Scan a Maven multi-module repo and write or refresh `docs/architecture/baseline.md`: machine-derived structure plus human-confirmed module boundaries. Run once, then again after module structure changes.
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker. No interview, just synthesizes what you have already discussed.
@@ -223,7 +223,7 @@ General workflow tools, not code-specific.
 
 **Model-invoked**
 
-- **[grilling](./skills/productivity/grilling/SKILL.md)**: Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is resolved. The reusable interview primitive behind `grill-me`, `grill-with-docs`, `triage`, `wayfinder` and `improve-codebase-architecture`.
+- **[grilling](./skills/productivity/grilling/SKILL.md)**: Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is resolved. The reusable interview primitive behind `grill-me`, `grill-with-docs`, `triage`, `wayfinder` and `code-deepen`.
 - **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)**: Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.
 
 ## Attribution
