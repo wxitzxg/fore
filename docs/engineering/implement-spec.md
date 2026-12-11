@@ -18,7 +18,7 @@ You invoke this by typing `/implement-spec`, and the agent won't reach for it on
 ## Prerequisites
 
 - **An issue tracker.** The skill reads the tickets from the tracker [setup](./setup.md) configured. If none has been configured, it stops and tells you to run that first rather than guessing.
-- **An architecture baseline.** `docs/architecture/baseline.md` is a hard gate. Without it the run refuses before creating the integration branch, pointing at [setup](./setup.md) when legacy architecture documents still exist and at `/fencewright` on a fresh repo.
+- **An architecture baseline.** `docs/architecture/baseline.md` is a hard gate. Without it the run refuses before creating the integration branch, pointing at [setup](./setup.md) when legacy architecture documents still exist and at `/fence-wright` on a fresh repo.
 - **Tickets with blocking edges**, as [to-tickets](./to-tickets.md) writes them. Without edges the graph is flat and every ticket starts at once.
 - **A harness that runs subagents in the background and gives each one a git worktree.** The concurrency is the point; a harness that runs subagents one at a time gets a slower `implement`.
 
@@ -38,7 +38,7 @@ Implementers talk to the orchestrator through context pointers (the spec, the ti
 
 **What if the repo has no architecture baseline?**
 
-The run refuses before it creates the integration branch or dispatches an implementer. The baseline is where each ticket's module responsibility, allowed dependencies, seam contract, and the global red lines come from, so without it there is no boundary to build against. Run `/setup` when legacy architecture documents (`GLOSSARY.md`, `CONTEXT.md`, `docs/adr/`, `.agents/adr/`, `docs/decisions/`) are in the old layout, or `/fencewright` on a fresh repo. With a baseline present, the orchestrator reads the baseline slice for every touched module once and puts it in each implementer brief; a module with no curated entry is labelled `inferred`.
+The run refuses before it creates the integration branch or dispatches an implementer. The baseline is where each ticket's module responsibility, allowed dependencies, seam contract, and the global red lines come from, so without it there is no boundary to build against. Run `/setup` when legacy architecture documents (`GLOSSARY.md`, `CONTEXT.md`, `docs/adr/`, `.agents/adr/`, `docs/decisions/`) are in the old layout, or `/fence-wright` on a fresh repo. With a baseline present, the orchestrator reads the baseline slice for every touched module once and puts it in each implementer brief; a module with no curated entry is labelled `inferred`.
 
 **How is this different from running `/implement` on each ticket myself?**
 
@@ -89,4 +89,4 @@ A worktree holds only what git tracks. Tests that read gitignored fixtures, loca
 grill-with-docs → to-spec → to-tickets → implement-spec → submit → retro
 ```
 
-Its neighbours are [to-tickets](./to-tickets.md), which declares the blocking edges it reads as a task graph, [code-review](./code-review.md), which it runs over the integration branch before stopping, and [submit](./submit.md), which you run afterward to push the branch and open the request. The boundary every implementer builds inside comes from the baseline that [fencewright](./fencewright.md) writes and the [fence-walker](./fence-walker.md) sidecar keeps current. [guide](./guide.md) is the router over the whole set when you are not sure which flow you are in.
+Its neighbours are [to-tickets](./to-tickets.md), which declares the blocking edges it reads as a task graph, [code-review](./code-review.md), which it runs over the integration branch before stopping, and [submit](./submit.md), which you run afterward to push the branch and open the request. The boundary every implementer builds inside comes from the baseline that [fence-wright](./design/fence-wright.md) writes and the [fence-walker](./fence-walker.md) sidecar keeps current. [guide](./guide.md) is the router over the whole set when you are not sure which flow you are in.

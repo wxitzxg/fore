@@ -20,7 +20,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 ## Baseline gate
 
-`docs/architecture/baseline.md` is a hard gate. When it is missing, refuse to run before creating the integration branch or dispatching any implementer: name the baseline as the missing gate, and point at `/setup` when legacy architecture documents exist (`GLOSSARY.md`, `CONTEXT.md`, `GLOSSARY-MAP.md`, `CONTEXT-MAP.md`, `docs/adr/`, `.agents/adr/`, `docs/decisions/`), or at `/fencewright` on a fresh repo.
+`docs/architecture/baseline.md` is a hard gate. When it is missing, refuse to run before creating the integration branch or dispatching any implementer: name the baseline as the missing gate, and point at `/setup` when legacy architecture documents exist (`GLOSSARY.md`, `CONTEXT.md`, `GLOSSARY-MAP.md`, `CONTEXT-MAP.md`, `docs/adr/`, `.agents/adr/`, `docs/decisions/`), or at `/fence-wright` on a fresh repo.
 
 Call the Skill tool with "fence-walker" at the start, so a positioning decision that settles during the run lands in the curated zone as it happens.
 
