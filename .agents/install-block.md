@@ -40,8 +40,6 @@ claude plugin install fore@wxitzxg
 
 </canonical-block>
 
-The two plugins overlap: installing both gives you the four core skills twice. Say "pick one" here too.
-
 ## Codex, and other agents: skills.sh
 
 The plugin is Claude Code only. Everywhere else, skills.sh copies editable skill files into the project. Use the whole-set form on `README.md`:

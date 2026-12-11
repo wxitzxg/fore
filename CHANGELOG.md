@@ -1,6 +1,6 @@
 # fore
 
-## Unreleased
+## 0.3.1
 
 Bucket restructure: a two-domain, workflow-stage layout, a second `fore-core` plugin, and three renames:
 
