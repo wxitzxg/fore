@@ -19,7 +19,7 @@ Reach for review mode when you own the architecture of a repo and someone else's
 | You wrote the change and want to know whether it is built right and is the right thing | [code-review](./code-review.md) |
 | You are the architecture owner and a merge request from another author needs a decision | `mr-gate` |
 | A merge into a `release/*` branch must pass the release rules, and then merge | `mr-gate` (guard mode) |
-| The whole codebase has drifted, not one merge request | [improve-codebase-architecture](./improve-codebase-architecture.md) |
+| The whole codebase has drifted, not one merge request | [code-deepen](./design/code-deepen.md) |
 | You need to open the request itself, with closing references | [submit](./submit.md) |
 
 The mode follows the target branch: a `release/*` target takes guard mode unless you ask for a review of that request.
@@ -97,4 +97,4 @@ No. It drafts the summary note and the follow-up issues first, and publishes onl
 
 `mr-gate` is a **standalone gate**, outside the build chain. The build flow produces a branch and [submit](./submit.md) opens the request; `mr-gate` is what you run when that request needs a decision, a review decision in review mode or a pass through the release rules in guard mode.
 
-Its neighbours: [code-review](./code-review.md) is the author-side review of the same diff, [improve-codebase-architecture](./improve-codebase-architecture.md) is the whole-codebase survey rather than one request, and the separate architecture baseline scan that writes `docs/architecture/baseline.md` produces the baseline this skill cites. For which skill fits a situation, [guide](./guide.md) is the router over the whole set.
+Its neighbours: [code-review](./code-review.md) is the author-side review of the same diff, [code-deepen](./design/code-deepen.md) is the whole-codebase survey rather than one request, and the separate architecture baseline scan that writes `docs/architecture/baseline.md` produces the baseline this skill cites. For which skill fits a situation, [guide](./guide.md) is the router over the whole set.

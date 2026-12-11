@@ -19,7 +19,7 @@ Reach for it on the hard ones: a bug that resists a first look, an intermittent 
 | Throwaway code to answer a design question, not chase a defect | [prototype](./prototype.md) |
 | Building a planned behaviour test-first | [tdd](./tdd.md) |
 | Asking what would have prevented the bug, once it is fixed | [retro](./retro.md), run in the same session |
-| No good seam exists to lock the bug down | [improve-codebase-architecture](./improve-codebase-architecture.md), which you start yourself |
+| No good seam exists to lock the bug down | [code-deepen](./design/code-deepen.md), which you start yourself |
 
 ## The tight loop is the skill
 

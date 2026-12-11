@@ -9,7 +9,7 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 - **[guide](./guide/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
 - **[grill-with-docs](./grill-with-docs/SKILL.md)**: Grilling session that also builds your project's domain model, sharpening terminology and updating `docs/architecture/glossary.md` and ADRs inline.
 - **[triage](./triage/SKILL.md)**: Move issues through a state machine of triage roles.
-- **[improve-codebase-architecture](./improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
+- **[code-deepen](./design/code-deepen/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
 - **[setup](./setup/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, triage labels, architecture doc layout). Run once per repo.
 - **[fence-wright](./design/fence-wright/SKILL.md)**: Scan a Maven multi-module repo and write or refresh `docs/architecture/baseline.md`: machine-derived structure plus human-confirmed module boundaries. Run once, then again after module structure changes.
 - **[to-spec](./to-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker.
