@@ -19,6 +19,20 @@
         "code-review",
         "grilling"
       ]
+    },
+    {
+      "name": "fore-core",
+      "source": "./core",
+      "description": "The four core fore skills: grilling, guide, research, wait-what. A minimal install for daily non-code work.",
+      "category": "productivity",
+      "keywords": [
+        "skills",
+        "grilling",
+        "guide",
+        "research",
+        "wait-what",
+        "core"
+      ]
     }
   ]
 }

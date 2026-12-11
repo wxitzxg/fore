@@ -10,7 +10,7 @@ These skills are designed to be small, easy to adapt, and composable. They work 
 
 ## Installation (30-second setup)
 
-Two ways in, two philosophies. The **Claude Code plugin** installs the whole set as a managed, read-only bundle that updates when the marketplace updates, so you subscribe rather than fork. **skills.sh** copies editable skill files into your project, so you can hack on them and make them your own. Pick one: installing both leaves you with every skill twice.
+Two ways in, two philosophies. The **Claude Code plugin** installs your pick of two bundles as a managed, read-only set that updates when the marketplace updates, so you subscribe rather than fork. **skills.sh** copies editable skill files into your project, so you can hack on them and make them your own. Pick one: installing both leaves you with every skill twice.
 
 ### 1. Get the skills
 
@@ -23,13 +23,26 @@ Add the marketplace once:
 /plugin marketplace add wxitzxg/fore
 ```
 
-Then install the plugin:
+Then install one of the two plugins. The core set, exactly four skills (grilling, guide, research, wait-what):
+
+```
+/plugin install fore-core@wxitzxg
+```
+
+Or the full set, the core plus the whole spec-driven engineering pipeline:
 
 ```
 /plugin install fore@wxitzxg
 ```
 
+The two overlap: installing both gives you the core skills twice. Pick one.
+
 Or from the shell:
+
+```bash
+claude plugin marketplace add wxitzxg/fore
+claude plugin install fore-core@wxitzxg
+```
 
 ```bash
 claude plugin marketplace add wxitzxg/fore

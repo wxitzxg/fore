@@ -10,7 +10,7 @@ Every skill in `engineering/` or `productivity/` (the **promoted** buckets) must
 
 `misc/` is a shelf, not a beta program: skills rest there unused-but-kept, with no plugin entry and no docs page, and get promoted back into `engineering/` or `productivity/` when usage justifies it. Its `README.md` is a flat list; when the shelf reaches 15+ skills, that triggers a review of what to promote or remove, not a re-sort.
 
-Install commands are copied verbatim from [.agents/install-block.md](./.agents/install-block.md). `.claude-plugin/marketplace.json` makes the repo its own single-plugin marketplace under the name `wxitzxg`; the plugin inside it is `fore`. Run `claude plugin validate . --strict` after touching either manifest. Why a Claude plugin but not (yet) a Codex one lives in [docs/architecture/adr/0002-ship-as-a-claude-code-plugin.md](./docs/architecture/adr/0002-ship-as-a-claude-code-plugin.md).
+Install commands are copied verbatim from [.agents/install-block.md](./.agents/install-block.md). `.claude-plugin/marketplace.json` makes the repo its own marketplace under the name `wxitzxg`, carrying two plugins: `fore` (full set) and `fore-core` (exactly grilling, guide, research, wait-what, served from `core/`). Run `claude plugin validate . --strict` plus `claude plugin validate core --strict` after touching either manifest. Why a Claude plugin but not (yet) a Codex one lives in [docs/architecture/adr/0002-ship-as-a-claude-code-plugin.md](./docs/architecture/adr/0002-ship-as-a-claude-code-plugin.md).
 
 Each skill entry in the top-level `README.md` must link the skill name to its `SKILL.md`.
 
