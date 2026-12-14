@@ -2,7 +2,7 @@
 
 One install story, one wording. `README.md` and every page under `docs/` must say **this** and nothing else. Change it here first, then propagate.
 
-fore ships through the `wxitzxg` marketplace, which is this repo's own `.claude-plugin/marketplace.json`. Adding the marketplace registers the plugin; installing the plugin enables the skills.
+fore ships through the `wxitzxg` marketplace, which is this repo's own `.claude-plugin/marketplace.json`. The marketplace carries two plugins: `fore-core`, exactly the four core skills (grilling, guide, research, wait-what), and `fore`, the full set. Adding the marketplace registers both; installing one plugin enables its skills.
 
 ## Claude Code: the plugin
 
@@ -14,13 +14,24 @@ Add the marketplace once:
 /plugin marketplace add wxitzxg/fore
 ```
 
-Then install:
+Then install one of the two plugins. The core set:
+
+```
+/plugin install fore-core@wxitzxg
+```
+
+Or the full set:
 
 ```
 /plugin install fore@wxitzxg
 ```
 
 Or from the shell:
+
+```bash
+claude plugin marketplace add wxitzxg/fore
+claude plugin install fore-core@wxitzxg
+```
 
 ```bash
 claude plugin marketplace add wxitzxg/fore
@@ -59,6 +70,8 @@ npx skills@latest update <name>
 
 `skills@latest` is the pinned spelling in all three. `docs/` pages do not repeat the commands inline: link to `README.md` instead of duplicating them.
 
-## The two routes are exclusive
+## The routes are exclusive
 
-The plugin is a managed, read-only bundle you subscribe to. skills.sh writes files you own and edit. Installing both leaves the user with every skill twice: always say "pick one".
+The plugins overlap each other, and the plugin route overlaps the skills.sh route. Installing `fore` and `fore-core` together gives you the core skills twice; installing a plugin and skills.sh output together gives you every skill twice. Always say "pick one".
+
+The plugin is a managed, read-only bundle you subscribe to. skills.sh writes files you own and edit.

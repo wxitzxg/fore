@@ -16,7 +16,7 @@ Reach for it when you want a clean room for a task without disturbing the checko
 | Two in-flight tasks that would collide in one tree | Each lives in its own directory |
 | A scratch experiment you might throw away | Deleting the worktree discards it cleanly |
 
-For moving work between *sessions or harnesses* rather than between checkouts, use [handoff](./handoff.md). For a throwaway program that answers a design question, use [prototype](../engineering/prototype.md).
+For moving work between *sessions or harnesses* rather than between checkouts, use [handoff](./handoff.md).
 
 ## Isolation is the job
 
@@ -41,4 +41,4 @@ The name is the second half of it. A slug that says what the worktree is *for* i
 
 ## Where it fits
 
-`worktree` is a **reach-for-it-anytime standalone**, a clean-room opener before work rather than a step inside a build chain. Its nearest neighbours are both about getting a separate place to work: [prototype](../engineering/prototype.md), which is a throwaway program in its own directory, and [handoff](./handoff.md), which moves context rather than a checkout. [guide](../engineering/guide.md) carries the full map and routes you from the opening of a task to the rest of the set.
+`worktree` is a **reach-for-it-anytime standalone**, a clean-room opener before work rather than a step inside a build chain. Its nearest neighbour is [handoff](./handoff.md), which moves context rather than a checkout. [guide](guide.md) carries the full map and routes you from the opening of a task to the rest of the set.

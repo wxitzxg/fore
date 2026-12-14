@@ -1,0 +1,23 @@
+{
+  "name": "fore-core",
+  "version": "0.3.1",
+  "description": "The four core fore skills: grilling, guide, research, wait-what. A minimal install for daily non-code work.",
+  "author": { "name": "wxitzxg" },
+  "homepage": "https://github.com/wxitzxg/fore",
+  "repository": "https://github.com/wxitzxg/fore",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "grilling",
+    "guide",
+    "research",
+    "wait-what",
+    "core"
+  ],
+  "skills": [
+    "./skills/productivity/grilling",
+    "./skills/productivity/guide",
+    "./skills/productivity/research",
+    "./skills/productivity/wait-what"
+  ]
+}

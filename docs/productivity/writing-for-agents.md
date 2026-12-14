@@ -10,7 +10,7 @@ It was called `writing-great-skills` until v1.1. The rename tracks what it alway
 
 Type `/writing-for-agents`, or the agent reaches for it on its own when you're creating or editing a skill, or modifying `AGENTS.md` or `CLAUDE.md`.
 
-Reach for it by hand for everything else an agent reads: your docs, specs and tickets, system and AFK prompts. The test is one question: does an agent read this? And it does not matter how the document gets in front of it, whether a pointer names it, a human pastes it, or it simply sits in the repo. For working out what a codebase actually contains in the first place, use [grill-with-docs](../engineering/grill-with-docs.md); this reference governs how a document reads, not what it knows.
+Reach for it by hand for everything else an agent reads: your docs, specs and tickets, system and AFK prompts. The test is one question: does an agent read this? And it does not matter how the document gets in front of it, whether a pointer names it, a human pastes it, or it simply sits in the repo. For working out what a codebase actually contains in the first place, use [grill-with-docs](../engineering/discover/grill-with-docs.md); this reference governs how a document reads, not what it knows.
 
 ## The two loads
 
@@ -67,4 +67,4 @@ No. Finding the word that packs the most behaviour into the fewest tokens is wor
 
 ## Where it fits
 
-This is a reach-for-it-anytime standalone reference. It sits underneath the whole set rather than beside any one skill: every skill here was written against it, and the documents the other skills leave behind (a `GLOSSARY.md` and its ADRs, a spec, a ticket) are exactly the text it governs once an agent has to read them. Its one direct caller is [retro](../engineering/retro.md), which loads it before proposing any steering file or skill. When you're unsure which skill or flow fits a task, [guide](../engineering/guide.md) routes you over the whole set.
+This is a reach-for-it-anytime standalone reference. It sits underneath the whole set rather than beside any one skill: every skill here was written against it, and the documents the other skills leave behind (a `docs/architecture/glossary.md` and its ADRs, a spec, a ticket) are exactly the text it governs once an agent has to read them. Its one direct caller is [retro](../engineering/ship/retro.md), which loads it before proposing any steering file or skill. When you're unsure which skill or flow fits a task, [guide](guide.md) routes you over the whole set.

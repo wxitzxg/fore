@@ -13,9 +13,9 @@ Reach for it when a decision is blocked on knowledge that lives in one other per
 | The answers are in… | Reach for |
 | --- | --- |
 | Your own head, unsharpened | [grill-me](./grill-me.md) |
-| The codebase | [grill-with-docs](../engineering/grill-with-docs.md) |
+| The codebase | [grill-with-docs](../engineering/discover/grill-with-docs.md) |
 | Someone else's head | `to-questionnaire` |
-| Nobody's head yet, the question needs something to react to | [prototype](../engineering/prototype.md) |
+| Nobody's head yet, the question needs something to react to | [grill-with-docs](../engineering/discover/grill-with-docs.md) |
 
 The common case is a grilling session that stalls: some of what surfaced isn't yours to answer. Run `/to-questionnaire` in that same conversation to take those questions offline, then bring the answers back and carry on.
 
@@ -75,4 +75,4 @@ Yes, and plenty of people did before it existed: `OPEN_QUESTIONS.md` files, spre
 
 `to-questionnaire` is a reach-for-it-anytime standalone. It sits at the boundary of your own knowledge, where the next move is another person rather than another skill, most often mid-flow, when planning has stalled on something that isn't yours to decide.
 
-Its neighbour is [grill-me](./grill-me.md), and the two split on where the answers live: grilling mines you, a questionnaire mines someone else. What comes back is raw material: feed it into another grilling round, or into [grill-with-docs](../engineering/grill-with-docs.md) or [to-spec](../engineering/to-spec.md) if the work is heading for a build. When you're unsure which skill fits the moment, [guide](../engineering/guide.md) routes you.
+Its neighbour is [grill-me](./grill-me.md), and the two split on where the answers live: grilling mines you, a questionnaire mines someone else. What comes back is raw material: feed it into another grilling round, or into [grill-with-docs](../engineering/discover/grill-with-docs.md) or [to-spec](../engineering/ship/to-spec.md) if the work is heading for a build. When you're unsure which skill fits the moment, [guide](guide.md) routes you.
