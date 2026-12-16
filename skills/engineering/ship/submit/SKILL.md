@@ -19,12 +19,13 @@ One `AskUserQuestion`, composed from the state detected on the way in. Each poin
 | Commit | the working tree is dirty | `Commit the session's changes` (default), `Cancel` |
 | Branch | the current branch is `origin`'s default | `Worktree` (default), `New branch` |
 | Title | always | `Auto: <proposal>` (default), `Type my own` |
+| Base | `develop` exists on `origin` | `<default branch>` (default), `develop` |
 | Closes | an issue candidate exists | `Close #<n> <title>` (one per candidate, first is default), `None` |
 | Create | always | `Create` (default), `Cancel` |
 
-`AskUserQuestion` holds four questions. When a dirty tree and the default branch coincide, the Commit and Branch points merge into one landing question without the worktree option: a worktree does not carry uncommitted changes.
+`AskUserQuestion` holds four questions. When a dirty tree and the default branch coincide, the Commit and Branch points merge into one landing question without the worktree option: a worktree does not carry uncommitted changes. The same merge applies when the Base point is present: Base takes the slot, and the four-question limit pushes the merge.
 
-Custom titles and unlisted issue numbers arrive through `Other`; there is no second prompt.
+Custom titles, unlisted issue numbers, and a base other than the two listed arrive through `Other`; there is no second prompt.
 
 ## Resolve before the gate
 
@@ -37,7 +38,7 @@ git status --porcelain          # non-empty means dirty, untracked files include
 git rev-parse --abbrev-ref HEAD
 ```
 
-2. **Platform, base, and existing request.** Read [PLATFORMS.md](PLATFORMS.md) now; stop with its message when the tracker is unidentified or a request already exists.
+2. **Platform, base, and existing request.** Read [PLATFORMS.md](PLATFORMS.md) now; it resolves the base and detects a second track: when `develop` exists on `origin`, the gate asks `Base` with the default branch against `develop` (default the default branch: the daily track is where MRs go unless you chose the big-batch track). Without `develop`, base is the default branch and the gate does not ask. Stop with the platform message when the tracker is unidentified or a request already exists.
 
 3. **Issue candidates.** Collect in this order, stopping at the first level that yields anything. The gate settles them.
 
@@ -48,12 +49,12 @@ git rev-parse --abbrev-ref HEAD
 
    Verify every candidate through [PLATFORMS.md](PLATFORMS.md) before the gate.
 
-4. **Title proposal.**
+4. **Title proposal.** The title follows the commit convention: `<type>: <description>`.
 
 | Session shape | Proposal |
 | --- | --- |
-| One ticket | That ticket's title |
-| Multiple tickets | Their common parent's title, or the spec title |
+| One ticket | That ticket's title, prefixed with its type when the title lacks one |
+| Multiple tickets | Their common parent's title, or the spec title, same prefix rule |
 | Neither | Latest commit subject: `git log -1 --pretty=%s` |
 | No commits | Empty, filled by hand |
 
@@ -68,7 +69,6 @@ Carry out the answers, in order:
    A `New branch` on an unborn default branch still works: the first commit lands on the new branch.
 
 2. **Body.** Write the body to a temp file following [BODY.md](BODY.md).
-
 3. **Push.**
 
 ```bash
@@ -81,7 +81,14 @@ A non-fast-forward rejection stops here:
 
 4. **Open the request.** Follow the command in [PLATFORMS.md](PLATFORMS.md). Print the URL.
 
-5. **Close the loop.** After the URL, one sentence: `/retro` closes the loop in this session, before context clears. If the user declines, that sentence was the whole step; no follow-up.
+5. **Sweep.** With the request open, the MR source branch and its worktree stay; everything else this session's tickets built gets cleaned, then the session lands back on the base branch:
+
+   - From inside a ticket worktree: exit it first (`ExitWorktree` with `remove`, or `git worktree remove` from the main checkout once outside), then delete its branch.
+   - Other ticket worktrees from this session: `git worktree remove <path>`, then `git branch -d <branch>` for each. `-d` refuses unmerged branches; a refusal means work is not merged, so leave the branch and say so.
+   - Never touch the MR source branch, its worktree, or any remote branch.
+   - Finish with `git switch <base>` (the gate's Base answer, or the default branch).
+
+6. **Close the loop.** After the sweep, one sentence: `/retro` closes the loop in this session, before context clears. If the user declines, that sentence was the whole step; no follow-up.
 
 ## Boundaries
 
@@ -89,3 +96,4 @@ A non-fast-forward rejection stops here:
 - Target `origin` only; the base branch must live inside `origin`.
 - The request closes exactly the issues picked in the gate.
 - One request per branch, in any state: return its link and stop.
+- The sweep deletes only local ticket branches and ticket worktrees; the MR source branch and its worktree survive until the request merges.

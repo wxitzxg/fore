@@ -58,7 +58,7 @@ Land it.
 - **[setup](./ship/setup/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, triage labels, architecture doc layout). Run once per repo.
 - **[to-spec](./ship/to-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker.
 - **[to-tickets](./ship/to-tickets/SKILL.md)**: Break any plan, spec, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges, whether as text in a local file or as native blocking links on a real tracker.
-- **[submit](./ship/submit/SKILL.md)**: Push the current branch and open a pull request or merge request whose body closes the linked issues. Run by hand after implement, in the same session.
+- **[submit](./ship/submit/SKILL.md)**: Push the current branch and open a pull request or merge request whose body closes the linked issues; on a dual-track repo (a `develop` on origin) the gate asks main or develop, and after the link it sweeps leftover ticket worktrees. Run by hand after implement, in the same session.
 - **[mr-gate](./ship/mr-gate/SKILL.md)**: Merge-request gate in two modes: a four-axis architecture review for another author's request (verified blocking findings, decision, follow-up issues), and a release guard that runs the repo's merge tool over a `release/*` target and merges on a pass.
 - **[retro](./ship/retro/SKILL.md)**: Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first.
 

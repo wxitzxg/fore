@@ -4,6 +4,8 @@
 
 Bucket restructure: a two-domain, workflow-stage layout, a second `fore-core` plugin, and three renames:
 
+- `submit` gains a dual-track base: when `develop` exists on `origin` the gate asks main or develop (main default), the body opens with a `Type | Track | Repos` metadata line and its Evidence section becomes reviewer-facing Verification, and after the link a sweep removes the session's other ticket worktrees and branches (the request's source stays) before landing back on the base branch. Titles follow `<type>: <description>`.
+
 - `skills/engineering/` now groups its skills by workflow stage: `discover/` (grill-with-docs, wayfinder, domain-modeling), `design/` (codebase-design, code-deepen, fence-wright, fence-walker), `build/` (implement, implement-spec, tdd, bug-diagnosis), `ship/` (setup, to-spec, to-tickets, submit, mr-gate, code-review, retro), with `triage` staying at the bucket root as the on-ramp. `productivity/` keeps its name and gains the semantics "non-pipeline daily skills", including the four core skills.
 - Three renames for retrieval: `diagnosing-bugs` to `bug-diagnosis`, `improve-codebase-architecture` to `code-deepen`, and `fencewright` to `fence-wright`.
 - `prototype` is removed outright, including its workflow hooks (wayfinder's `prototype` ticket type, the guide's prototype detour); its docs page stays archived.
