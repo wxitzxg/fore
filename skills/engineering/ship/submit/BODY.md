@@ -3,7 +3,7 @@
 Write the body from the primary sources (the tickets, the spec, the commits), keeping prose brief and without preamble. Write the finished body to a temp file.
 
 ```markdown
-`Type: <feat|fix|refactor|...> | Track: <main|develop> | Repos: <repo or repos>`
+`Type: <feat|fix|refactor|...> | Track: <base|develop> | Repos: <repo or repos>`
 
 ## Summary
 

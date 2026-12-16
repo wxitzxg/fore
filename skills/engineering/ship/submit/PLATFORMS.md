@@ -80,7 +80,9 @@ gh api --method POST "repos/<owner>/<repo>/pulls" \
   -f body="$(cat <body-file>)" \
   --jq .html_url
 # add -f draft=true for a draft request
-```GitLab:
+```
+
+GitLab:
 
 ```bash
 glab mr create --source-branch "<branch>" --target-branch "<base>" --title "<title>" --description-file "<body-file>"
