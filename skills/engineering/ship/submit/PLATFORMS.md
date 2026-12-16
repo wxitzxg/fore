@@ -36,6 +36,14 @@ GitLab default branch (path-encode the project, e.g. `group%2Fproject`):
 glab api "projects/<encoded-path>" --jq .default_branch
 ```
 
+Second track: when `develop` also exists on `origin`, report it so the gate asks which base to target:
+
+```bash
+git ls-remote --heads origin develop
+```
+
+Empty output means no `develop`: base is the default branch and the gate does not ask.
+
 ## Issue candidates
 
 Verify every candidate before the gate:

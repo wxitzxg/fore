@@ -4,7 +4,7 @@
 
 It is **stateful**. Every other grilling skill leaves the session in your head; this one leaves files on disk. A term gets resolved and it lands in `docs/architecture/glossary.md` the moment it resolves, not batched at the end. A decision passes three gates and it lands as an ADR. That is the whole difference, and it is also the source of most of the trouble people have with the skill: the artifacts are real files in a real repo, so they can be absent when you expected them, and they can drift when more than one person is writing them.
 
-The session is also bounded by the repo's architecture baseline. It refuses to open the interview at all without `docs/architecture/baseline.md`, because that file is what fixes the module, its dependencies, its entry points and its red lines.
+The session is also bounded by the repo's architecture baseline. It refuses to open the interview at all without `docs/architecture/baseline.md`, because that file is what fixes the module, its dependencies, its entry points and its red lines. Before the first question it also names the one module or slice the design tree may grow inside, and from then on it holds that boundary: questions that cross it get sorted before they reach you, management decisions (priority, schedule, staffing, ownership, business acceptance) are never asked, and what leaves the boundary is tracked on an out-of-scope list that is restated at the close.
 
 ## When to reach for it
 
@@ -61,6 +61,12 @@ Nothing chains automatically. The choice between implement and spec is yours: th
 
 ## Common questions
 
+**What happens when a question crosses the module boundary?**
+It gets sorted, not suppressed. A fact about the other module is looked up (in the repo, the baseline, or a fresh-context sub-agent), never asked of you. A seam decision this module must make stays in the session, checked against what the baseline allows. A decision that would change or extend the other module is not grilled at all: you get an immediate yes/no on filing an issue in the repo that owns that module, and either way the session records the assumption it takes at the boundary and moves on. Issues and parked follow-ups collect on the out-of-scope list, which is restated when the session closes.
+
+**It asked me about schedule, staffing or priority. Should it?**
+No, that is a defect. The session works at the development design layer, and management decisions are settled inputs to it. It should record a genuinely unresolved management decision as a pending precondition with an explicit assumption and continue designing, not put it to you as a question.
+
 **Should I use this or `/wayfinder`?**
 Scope decides it. Use this for anything you can settle in one session; use [wayfinder](./wayfinder.md) when the effort is too big to hold in one, and it charts the work as a map of decision tickets first. Wayfinder is slower and denser, and reaching for it on a well-scoped feature is the common mistake. It does not replace this skill: it can drop into a grilling session for the parts of the map that suit one.
 
@@ -92,6 +98,9 @@ Nobody is happy with the name. There is an open suggestion to rename it `grill-d
 - `docs/architecture/glossary.md` changes *during* the session, term by term, rather than appearing in one lump at the end.
 - The glossary reads as pure vocabulary (your project's words with tight definitions) and contains no implementation detail or spec-like prose.
 - Questions the codebase can answer get answered by reading the codebase, not asked of you.
+- A question about how another module works is looked up, not asked; a decision that would change another module triggers an immediate file-an-issue yes/no instead of being grilled.
+- It never asks a management question (priority, schedule, staffing, ownership, acceptance); an unresolved one turns up as a recorded pending precondition.
+- The out-of-scope list is restated at the close, and every item on it is an issue already filed or a follow-up you explicitly parked.
 - You get few or no ADRs, and the ones you get are decisions you would be annoyed to have to re-litigate.
 - It challenges a word you used because your existing glossary defines it differently.
 - The close names a classification with reasons and one concrete next step, instead of leaving you to guess the command.
