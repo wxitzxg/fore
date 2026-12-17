@@ -19,13 +19,13 @@ One `AskUserQuestion`, composed from the state detected on the way in. Each poin
 | Commit | the working tree is dirty | `Commit the session's changes` (default), `Cancel` |
 | Branch | the current branch is `origin`'s default | `Worktree` (default), `New branch` |
 | Title | always | `Auto: <proposal>` (default), `Type my own` |
-| Base | `develop` exists on `origin` | `<default branch>` (default), `develop` |
+| Base | two or more of `main`, `master`, `develop` exist on `origin` | each existing candidate, `<default branch>` (default) first |
 | Closes | an issue candidate exists | `Close #<n> <title>` (one per candidate, first is default), `None` |
 | Create | always | `Create` (default), `Cancel` |
 
 `AskUserQuestion` holds four questions. When more points trigger than fit, they merge, in this order: dirty tree plus the default branch merge Commit and Branch into one landing question without the worktree option (a worktree does not carry uncommitted changes); any remaining overflow folds Closes into Create, whose options become `Create, closing #<n>...` (default), `Create without closing`, `Cancel`. Every state fits four under these two merges.
 
-Custom titles, unlisted issue numbers, and a base other than the two listed arrive through `Other`; there is no second prompt.
+Custom titles, unlisted issue numbers, and a base outside the three candidates arrive through `Other`; there is no second prompt.
 
 ## Resolve before the gate
 
@@ -38,7 +38,7 @@ git status --porcelain          # non-empty means dirty, untracked files include
 git rev-parse --abbrev-ref HEAD
 ```
 
-2. **Platform, base, and existing request.** Read [PLATFORMS.md](PLATFORMS.md) now; it resolves the base and detects a second track: when `develop` exists on `origin`, the gate asks `Base` with the default branch against `develop` (default the default branch: the daily track is where MRs go unless you chose the big-batch track). Without `develop`, base is the default branch and the gate does not ask. Stop with the platform message when the tracker is unidentified or a request already exists.
+2. **Platform, base, and existing request.** Read [PLATFORMS.md](PLATFORMS.md) now; it resolves the base and probes `main`, `master`, and `develop` on `origin`: when two or more of them exist, the gate asks `Base` among them (default the default branch). With fewer than two, base is the default branch and the gate does not ask. Stop with the platform message when the tracker is unidentified or a request already exists.
 
 3. **Issue candidates.** Collect in this order, stopping at the first level that yields anything. The gate settles them.
 

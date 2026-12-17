@@ -18,10 +18,10 @@ Derive `<owner>/<repo>` from the origin URL once.
 
 ## Base branch
 
-Resolve the base (normally the default branch) and confirm it exists on the remote:
+Resolve the default branch, then probe the base candidates on the remote. Candidates are `main`, `master`, and `develop`; when two or more of them exist, report them so the gate asks which base to target (default the default branch). With fewer than two, base is the default branch and the gate does not ask.
 
 ```bash
-git ls-remote --heads origin "<base>"
+git ls-remote --heads origin main master develop
 ```
 
 GitHub default branch (REST works with a fine-grained token, GraphQL does not):
@@ -35,14 +35,6 @@ GitLab default branch (path-encode the project, e.g. `group%2Fproject`):
 ```bash
 glab api "projects/<encoded-path>" --jq .default_branch
 ```
-
-Second track: when `develop` also exists on `origin`, report it so the gate asks which base to target:
-
-```bash
-git ls-remote --heads origin develop
-```
-
-Empty output means no `develop`: base is the default branch and the gate does not ask.
 
 ## Issue candidates
 

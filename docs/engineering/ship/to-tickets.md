@@ -1,6 +1,6 @@
 ## What it does
 
-`to-tickets` takes a plan, a spec, or the conversation you are in, and breaks it into a set of **tickets** on your issue tracker. Each ticket declares its **blocking edges**: the other tickets that have to finish before it can start.
+`to-tickets` takes a plan, a spec, or the conversation you are in, and breaks it into a set of **tickets** on your issue tracker. Each ticket declares its **blocking edges**: the other tickets that have to finish before it can start. When the tickets are published, the run ends by printing the spec's address (the spec issue URL, or the spec file's path in local mode), the input [implement-spec](../build/implement-spec.md) needs.
 
 Every ticket is a **tracer bullet**: a narrow but complete path through every layer of the change (schema, API, UI, tests) that can be demoed on its own the moment it lands. That is the constraint that makes it behave differently from the obvious way to split work, which is to cut one layer at a time and integrate at the end. It also sizes each ticket to fit in a single fresh context window, because the thing that will pick the ticket up is a session that has never seen your spec.
 
@@ -103,6 +103,7 @@ The skill stops at the artifact, and there is no auto-dispatch mode. Dispatch is
 - Exactly one acceptance ticket sits beyond the slices, blocked by every terminal ticket.
 - The acceptance ticket reports a conclusion per spec requirement and runs the full suite, changing no product code.
 - A passing acceptance closes the parent spec issue; a gap shows up as a fix ticket under that parent, not as an unplanned edit.
+- The run ends by printing the spec's address, so `/implement-spec` starts with its input instead of a hunt for the spec.
 
 ## Where it fits
 

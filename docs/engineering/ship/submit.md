@@ -32,11 +32,11 @@ The linked issues are resolved in a fixed order of confidence:
 3. Digits in the branch name, carried forward as a suggested candidate you settle at the gate.
 4. Nothing at all: no candidate, and you type one through `Other` or the `/submit` args rather than the skill guessing.
 
-Before any network write you get one gate, a single `AskUserQuestion` that covers every decision in one turn: commit the dirty work, land on the right branch, name the request (the proposed title versus `Type my own`), pick the base when the repo runs a dual-track model (see below), pick the issues to close (none or each candidate), and confirm the create, which defaults to a non-draft request. A custom title, issue number, or base is typed through `Other` in the same turn, so there is never a second prompt. The proposed title follows the commit convention, `<type>: <description>`, and comes from the ticket (one ticket), the common parent or spec (multiple tickets), or the latest commit subject as a fallback.
+Before any network write you get one gate, a single `AskUserQuestion` that covers every decision in one turn: commit the dirty work, land on the right branch, name the request (the proposed title versus `Type my own`), pick the base when two or more of `main`, `master`, and `develop` exist on `origin` (see below), pick the issues to close (none or each candidate), and confirm the create, which defaults to a non-draft request. A custom title, issue number, or base is typed through `Other` in the same turn, so there is never a second prompt. The proposed title follows the commit convention, `<type>: <description>`, and comes from the ticket (one ticket), the common parent or spec (multiple tickets), or the latest commit subject as a fallback.
 
 Origin is the only target, and the base branch must live inside it; a request naming upstream or another remote is refused even when asked for explicitly. A draft is requested through `/submit` args and still opens a request that cannot be merged until you promote it on the code host.
 
-**The dual-track base.** When `develop` exists on `origin` beside the default branch (the trunk-plus-integration model, see the repo's branching ADR), the gate asks which track the request targets: the default branch (daily changes, default answer) or `develop` (big-batch integration). Without `develop`, base is the default branch and the gate does not ask. The track answer also feeds the body's `Track:` metadata and the branch the sweep lands on.
+**The base branch.** When two or more of `main`, `master`, and `develop` exist on `origin`, the gate asks which one the request targets, defaulting to the default branch. With fewer than two, base is the default branch and the gate does not ask. The answer feeds the body's `Track:` metadata and the branch the sweep lands on.
 
 **The sweep.** After the request opens, submit cleans up the session's staging: any ticket worktrees and their branches other than the request's source branch and worktree are removed, and the session switches back to the base branch. `git branch -d` refuses unmerged branches; a refusal is reported, and the branch stays. The source branch and its worktree survive until the request merges; remote branches are never touched.
 
@@ -65,7 +65,7 @@ No, not silently. The request closes exactly the issues you pick in the gate: ar
 ## It's working if
 
 - A dirty tree and a default branch both appear as options in the gate rather than stopping submit; nothing writes until the gate is answered.
-- One gate covers commit, branch, title, base (when `develop` exists on `origin`), issues, and create as a single `AskUserQuestion`, collects any custom value through `Other` with no second prompt, and nothing writes until you pick.
+- One gate covers commit, branch, title, base (when two or more of `main`/`master`/`develop` exist on `origin`), issues, and create as a single `AskUserQuestion`, collects any custom value through `Other` with no second prompt, and nothing writes until you pick.
 - Exactly one request exists for the branch afterward; rerunning submit returns its link instead of making another.
 - The request body carries the `Type | Track | Repos` metadata line, the Summary, Verification and Merge Danger sections, and one `Closes #<n>` line per linked issue.
 - After the link, every ticket worktree and branch that is not the request's source is gone, the session sits on the base branch, and the source branch and worktree remain.

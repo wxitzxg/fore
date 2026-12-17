@@ -64,6 +64,8 @@ Publish the approved tickets. **How** depends on the tracker `/setup` configured
 - **Local files** → write one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order (blockers first) with the acceptance ticket numbered last. Each file's "Blocked by" lists the numbers/titles it depends on. Link the spec file and the ticket files to each other with relative links so the parent-child structure is visible. Label rules are omitted: local files have no labels, and the template's Status line is plain text rather than an applied label. Use the per-ticket file template below: one ticket per file, never a single combined file.
 - **A real issue tracker (GitHub, Linear, …)** → publish one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Create every ticket as a native sub-issue of the source spec issue (on GitHub: `gh issue create --parent <spec>`, or attach it after with the platform's equivalent), and apply the `ready-for-agent` label to every ticket. Set native blocking edges where the tracker supports them; otherwise write each ticket's "Blocked by" into its body. Publish the acceptance ticket last, blocked by every terminal ticket.
 
+End the run by printing the spec's address for `/implement-spec`: the spec issue URL on a real tracker, the spec file's path in local mode.
+
 Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 
 Tracer-bullet tickets never close or modify the parent spec issue. Only the acceptance ticket does, and only after it passes; see the next section.
